@@ -20,7 +20,7 @@
   "devDependencies": {
     "@eslint/compat": "2.1.1",
     "@eslint/js": "10.0.1",
-    "@sveltejs/adapter-auto": "8.0.1",
+    "@sveltejs/adapter-auto": "10.0.0",
     "@sveltejs/adapter-node": "6.0.7",
     "@sveltejs/kit": "3.5.2",
     "@sveltejs/load-config": "0.2.4",
