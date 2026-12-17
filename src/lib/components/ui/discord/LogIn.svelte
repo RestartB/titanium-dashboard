@@ -1,15 +1,10 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import discord from '#lib/assets/discord.svg';
-  import type { PathnameWithSearchOrHash } from '$app/types';
 
   const { redirect = '', class: className = '' }: { redirect?: string; class?: string } = $props();
 
-  // svelte-ignore non_reactive_update
-  let authUrl: PathnameWithSearchOrHash = '/auth/login';
-  if (redirect) {
-    authUrl = `/auth/login?redirect=${encodeURIComponent(redirect)}`;
-  }
+  const authUrl = $derived(redirect ? (`auth/login?redirect=${encodeURIComponent(redirect)}` as const) : 'auth/login');
 </script>
 
 <a

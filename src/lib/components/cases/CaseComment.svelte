@@ -42,9 +42,9 @@
 {/if}
 
 <form {...editFormLocal} class="space-y-4">
-  <input type="hidden" {...editFormLocal.fields.caseId.as('text')} value={caseData.id} />
-  <input type="hidden" {...editFormLocal.fields.guildId.as('text')} value={guild} />
-  <input type="hidden" {...editFormLocal.fields.commentId.as('text')} value={comment.id} />
+  <input {...editFormLocal.fields.caseId.as('hidden', caseData.id)} />
+  <input {...editFormLocal.fields.guildId.as('hidden', guild)} />
+  <input {...editFormLocal.fields.commentId.as('hidden', comment.id)} />
 
   <div class="mb-2 flex h-fit w-full gap-2">
     <img

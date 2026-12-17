@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
 import { token } from '#lib/server/db/schema.ts';
@@ -25,5 +25,5 @@ export const GET: RequestHandler = async ({ locals, cookies }) => {
   }
 
   const userData = await request.json();
-  return json({ userData });
+  return Response.json({ userData });
 };

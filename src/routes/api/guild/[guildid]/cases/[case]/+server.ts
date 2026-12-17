@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { TITANIUM_API_URL } from '$app/env/private';
 import { isGuildId, isSafePathSegment } from '#lib/helpers/path.ts';
 
@@ -31,7 +31,7 @@ export const GET: RequestHandler = async ({ locals, params, fetch }) => {
     }
 
     const data = await request.json();
-    return json(data);
+    return Response.json(data);
   } catch (err) {
     if (err instanceof TypeError) {
       console.error('Network error:', err.message);

@@ -130,7 +130,7 @@
     })}
     class="absolute"
   >
-    <input type="hidden" {...editFormLocal.fields.tagId.as('text')} value={tag.id} />
+    <input {...editFormLocal.fields.tagId.as('hidden', tag.id)} />
     <FullscreenOverlay
       title={editMode ? 'Edit Tag' : 'Tag Details'}
       padding={16}

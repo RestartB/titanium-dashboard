@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { TITANIUM_API_URL } from '$app/env/private';
 
 import type { RequestHandler } from './$types';
@@ -17,7 +17,7 @@ export const GET: RequestHandler = async (event) => {
     }
 
     const data = await request.json();
-    return json(data);
+    return Response.json(data);
   } catch (err) {
     if (err instanceof TypeError) {
       console.error('Network error:', err.message);

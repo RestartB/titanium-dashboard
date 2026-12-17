@@ -1,4 +1,4 @@
-import { redirect, json, error } from '@sveltejs/kit';
+import { redirect, error } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 
 import { checkToken, deleteToken } from '#lib/server/token.ts';
@@ -74,7 +74,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     }
 
     if (isApi) {
-      return json({ error: 'Unauthorized' }, { status: 401 });
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     event.cookies.delete('titanium_token', { path: '/' });
@@ -97,7 +97,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     if (!isGuildId(guildId)) {
       console.debug('No guild id');
       if (isApi) {
-        return json({ error: 'Missing Guild ID' }, { status: 400 });
+        return Response.json({ error: 'Missing Guild ID' }, { status: 400 });
       }
 
       return redirect(302, '/');
@@ -119,7 +119,7 @@ export const handle: Handle = async ({ event, resolve }) => {
           if (permCheckRequest.status === 404) {
             console.debug('Guild not found');
             if (isApi) {
-              return json({ error: 'Guild not found' }, { status: 404 });
+              return Response.json({ error: 'Guild not found' }, { status: 404 });
             }
 
             return redirect(302, '/');
@@ -127,7 +127,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
           console.debug('Failed to fetch guild permissions from Titanium');
           if (isApi) {
-            return json(
+            return Response.json(
               { error: 'Failed to fetch guild permissions from Titanium' },
               { status: permCheckRequest.status }
             );
@@ -154,13 +154,13 @@ export const handle: Handle = async ({ event, resolve }) => {
     if (!event.locals.dashboard_manager && !event.locals.case_manager) {
       console.debug('Insufficient guild permissions');
       if (isApi) {
-        return json({ error: 'Insufficient Permissions' }, { status: 403 });
+        return Response.json({ error: 'Insufficient Permissions' }, { status: 403 });
       }
 
       return redirect(302, '/');
     } else if (!caseManagerRoutes.has(routeId) && !event.locals.dashboard_manager) {
       if (isApi) {
-        return json({ error: 'Insufficient Permissions' }, { status: 403 });
+        return Response.json({ error: 'Insufficient Permissions' }, { status: 403 });
       }
       console.log(`Not a case manager whitelisted link, redirecting (${event.url.href})`);
       return redirect(302, `/guild/${guildId}/moderation/cases`);

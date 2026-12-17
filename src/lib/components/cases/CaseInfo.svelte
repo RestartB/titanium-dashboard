@@ -21,11 +21,6 @@
     kick: UserRoundX,
     ban: Hammer
   };
-
-  $effect(() => {
-    if (createComment.fields.caseId.value() !== caseData.id) createComment.fields.caseId.set(caseData.id);
-    if (createComment.fields.guildId.value() !== guild) createComment.fields.guildId.set(guild);
-  });
 </script>
 
 {#if caseData.external}
@@ -142,8 +137,8 @@
 <hr class="border-zinc-500" />
 
 <form {...createComment} class="space-y-4">
-  <input type="hidden" {...createComment.fields.caseId.as('text')} value={caseData.id} />
-  <input type="hidden" {...createComment.fields.guildId.as('text')} value={guild} />
+  <input {...createComment.fields.caseId.as('hidden', caseData.id)} />
+  <input {...createComment.fields.guildId.as('hidden', guild)} />
   <div class="mb-2 flex h-fit w-full gap-2">
     <Avatar
       src={shortUserData.avatar

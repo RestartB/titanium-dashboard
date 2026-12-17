@@ -1,4 +1,4 @@
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 import { db } from '#lib/server/db/index.ts';
@@ -101,5 +101,5 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
     maxAge: 60 * 60 * 24 * 7
   });
 
-  return json({ success: true });
+  return Response.json({ success: true });
 };

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { HttpError } from '@sveltejs/kit';
   import type { RemoteQuery } from '$app/server';
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
@@ -176,10 +175,8 @@
           </div>
         {:else if guildsQuery.error}
           <Alert class="m-auto w-fit max-w-2xl bg-red-800/50">
-          <!-- // @migration-task make sure guildsQuery.error is still correct -->
             <p>
-              Error loading your guilds: <strong>{(guildsQuery.error as HttpError).body.message}.</strong> Please try again
-              in a few minutes.
+              Error loading your guilds: <strong>{guildsQuery.error.message}.</strong> Please try again in a few minutes.
             </p>
           </Alert>
         {:else if !guildsQuery.current || (guildsQuery.current?.nonMutualGuilds.length === 0 && guildsQuery.current?.mutualGuilds.length === 0)}

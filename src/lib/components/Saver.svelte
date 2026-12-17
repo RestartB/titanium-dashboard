@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { beforeNavigate, invalidateAll } from '$app/navigation';
+  import { beforeNavigate, refreshAll } from '$app/navigation';
   import { fly, slide } from 'svelte/transition';
   import { cubicInOut } from 'svelte/easing';
 
@@ -26,8 +26,7 @@
   let isCopied = $state(false);
 
   beforeNavigate(async (nav) => {
-    // @migration-task this might be fine but i'm not sure
-    if (nav.shallow && nav.type === 'goto') return;
+    if (nav.shallow) return;
 
     if (!hasUnsavedChanges) {
       return;
@@ -76,7 +75,7 @@
         return;
       }
 
-      await invalidateAll();
+      await refreshAll();
 
       dataState = data;
       hasUnsavedChanges = false;
@@ -128,7 +127,7 @@
       }
     }
 
-    await invalidateAll();
+    await refreshAll();
 
     dataState = data;
     hasUnsavedChanges = false;

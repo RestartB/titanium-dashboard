@@ -32,5 +32,5 @@ export const GET: RequestHandler = async (event) => {
     redirect_uri: `${event.url.origin}/auth/callback`
   }).toString();
 
-  throw redirect(302, authorizeUrl.toString());
+  throw redirect(302, authorizeUrl.toString(), { external: ['https://discord.com'] });
 };
