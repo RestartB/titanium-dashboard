@@ -94,8 +94,8 @@ importers:
         specifier: 4.8.0
         version: 4.8.0(picomatch@4.0.7)(svelte@5.60.2(@typescript-eslint/types@8.75.0))(typescript@6.0.3)
       svelte-dnd-action:
-        specifier: 0.9.81
-        version: 0.9.81(svelte@5.60.2(@typescript-eslint/types@8.75.0))
+        specifier: 0.9.82
+        version: 0.9.82(svelte@5.60.2(@typescript-eslint/types@8.75.0))
       sveltekit-rate-limiter:
         specifier: 0.8.0
         version: 0.8.0(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2(@typescript-eslint/types@8.75.0))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(svelte@5.60.2(@typescript-eslint/types@8.75.0))(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))
@@ -2289,8 +2289,8 @@ packages:
       svelte: ^4.0.0 || ^5.0.0
       typescript: ^5.0.0 || ^6.0.0 || ^7.1.0
 
-  svelte-dnd-action@0.9.81:
-    resolution: {integrity: sha512-MYRwG5s+G7c+I3VWAkLGbb+X2laHsU+qo2MdNwZd2mCT+PkgReTr9I8yKaF5HVkykRddPWJiUfiTa7jJ3/58pA==}
+  svelte-dnd-action@0.9.82:
+    resolution: {integrity: sha512-xeKJrPY3As9g08CPKAWY+TyPprVX3PZODR5mz51sBWYrsSfeAzUhy0TFU0thhjcBg05xb8PrDVKOXt0WhaIubg==}
     peerDependencies:
       svelte: '>=3.23.0 || ^5.0.0-next.0'
 
@@ -4178,7 +4178,7 @@ snapshots:
     transitivePeerDependencies:
       - picomatch
 
-  svelte-dnd-action@0.9.81(svelte@5.60.2(@typescript-eslint/types@8.75.0)):
+  svelte-dnd-action@0.9.82(svelte@5.60.2(@typescript-eslint/types@8.75.0)):
     dependencies:
       svelte: 5.60.2(@typescript-eslint/types@8.75.0)
 
