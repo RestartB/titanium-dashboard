@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Cog, X } from '@lucide/svelte';
-  import type { BouncerCriterionSchema } from '$lib/validators/bouncer';
+  import type { BouncerCriterionSchema } from '#lib/validators/bouncer.ts';
   import CriterionPreferences from './CriterionPreferences.svelte';
 
   let {

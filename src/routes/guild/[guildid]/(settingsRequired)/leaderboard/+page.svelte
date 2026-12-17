@@ -1,21 +1,21 @@
 <script lang="ts">
   import { page } from '$app/state';
 
-  import { ToggleRow, ButtonRow, Row } from '$lib/components/ui/row';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import Radio from '$lib/components/ui/inputs/Radio.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import NumberInput from '$lib/components/ui/inputs/Number.svelte';
-  import ChannelButton from '$lib/components/ui/discord/ChannelButton.svelte';
-  import ChannelTile from '$lib/components/ui/discord/ChannelTile.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
+  import { ToggleRow, ButtonRow, Row } from '#lib/components/ui/row/index.ts';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import Radio from '#lib/components/ui/inputs/Radio.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import NumberInput from '#lib/components/ui/inputs/Number.svelte';
+  import ChannelButton from '#lib/components/ui/discord/ChannelButton.svelte';
+  import ChannelTile from '#lib/components/ui/discord/ChannelTile.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
 
-  import Saver from '$lib/components/Saver.svelte';
-  import Level from '$lib/components/leaderboard/Level.svelte';
-  import LimitPill from '$lib/components/ui/LimitPill.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import Level from '#lib/components/leaderboard/Level.svelte';
+  import LimitPill from '#lib/components/ui/LimitPill.svelte';
 
   import { Dice6, Star, Brain, Plus, X, Copy, Check } from '@lucide/svelte';
 
@@ -289,9 +289,9 @@
 
     <div class="flex flex-wrap gap-2">
       {#if dataState.pageSettings.ignored_channels.length < 100}
-        <Button smallPadding={true} onclick={() => (channelOverlayOpen = true)}
-          ><Plus size={20} /> Add channels...</Button
-        >
+        <Button smallPadding={true} onclick={() => (channelOverlayOpen = true)}>
+          <Plus size={20} /> Add channels...
+        </Button>
       {/if}
 
       {#each dataState.pageSettings.ignored_channels as channel (channel)}
@@ -463,8 +463,9 @@
         />
 
         {#if dataState.pageSettings.notification_channel}
-          <Button onclick={() => (dataState.pageSettings.notification_channel = null)} smallPadding={true}><X /></Button
-          >
+          <Button onclick={() => (dataState.pageSettings.notification_channel = null)} smallPadding={true}>
+            <X />
+          </Button>
         {/if}
       </div>
     </Row>

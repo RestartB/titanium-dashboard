@@ -1,10 +1,10 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
 
   import { Hash, Megaphone, MessagesSquare, Volume2, Podcast } from '@lucide/svelte';
 
   import Fuse from 'fuse.js';
-  import type { ChannelInfo, CategoryInfo } from '$lib/interfaces/serverInfo';
+  import type { ChannelInfo, CategoryInfo } from '#lib/interfaces/serverInfo.ts';
   import type { Component } from 'svelte';
 
   let {

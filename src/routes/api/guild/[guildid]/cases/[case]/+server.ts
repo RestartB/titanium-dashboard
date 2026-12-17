@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
-import { TITANIUM_API_URL } from '$env/static/private';
-import { isGuildId, isSafePathSegment } from '$lib/helpers/path';
+import { TITANIUM_API_URL } from '$app/env/private';
+import { isGuildId, isSafePathSegment } from '#lib/helpers/path.ts';
 
 import type { RequestHandler } from './$types';
 
@@ -16,12 +16,15 @@ export const GET: RequestHandler = async ({ locals, params, fetch }) => {
   }
 
   try {
-    const request = await fetch(`${TITANIUM_API_URL}/guild/${locals.guildId}/cases/${encodeURIComponent(params.case)}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json'
+    const request = await fetch(
+      `${TITANIUM_API_URL}/guild/${locals.guildId}/cases/${encodeURIComponent(params.case)}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
       }
-    });
+    );
 
     if (!request.ok) {
       error(request.status, 'Failed to fetch case from Titanium');

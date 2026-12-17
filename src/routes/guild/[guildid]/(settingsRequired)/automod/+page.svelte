@@ -1,26 +1,26 @@
 <script lang="ts">
   import { flip } from 'svelte/animate';
   import { dragHandleZone, SHADOW_ITEM_MARKER_PROPERTY_NAME } from 'svelte-dnd-action';
-  import { DiscordPermission } from '$lib/helpers/discord';
+  import { DiscordPermission } from '#lib/helpers/discord.ts';
 
-  import { AnchorRow, Row, ToggleRow } from '$lib/components/ui/row';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Rule from '$lib/components/automod/Rule.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
-  import Tip from '$lib/components/ui/Tip.svelte';
-  import LimitPill from '$lib/components/ui/LimitPill.svelte';
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import ChannelTile from '$lib/components/ui/discord/ChannelTile.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
-  import Assistant from '$lib/components/permissions/Assistant.svelte';
-  import PermRow from '$lib/components/permissions/PermRow.svelte';
+  import { AnchorRow, Row, ToggleRow } from '#lib/components/ui/row/index.ts';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Rule from '#lib/components/automod/Rule.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
+  import Tip from '#lib/components/ui/Tip.svelte';
+  import LimitPill from '#lib/components/ui/LimitPill.svelte';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import ChannelTile from '#lib/components/ui/discord/ChannelTile.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
+  import Assistant from '#lib/components/permissions/Assistant.svelte';
+  import PermRow from '#lib/components/permissions/PermRow.svelte';
   import { ScrollText, ChevronRight, Plus } from '@lucide/svelte';
 
-  import type { AutomodRuleSchema } from '$lib/validators/automod';
+  import type { AutomodRuleSchema } from '#lib/validators/automod.ts';
   import type { DndEvent } from 'svelte-dnd-action';
 
   type DndAutomodRule = AutomodRuleSchema & Partial<Record<typeof SHADOW_ITEM_MARKER_PROPERTY_NAME, boolean>>;
@@ -171,9 +171,9 @@
 
     <div class="flex flex-wrap gap-2">
       {#if dataState.pageSettings.global_ignored_channels.length < 100}
-        <Button smallPadding={true} onclick={() => (channelOverlayOpen = true)}
-          ><Plus size={20} /> Add channels...</Button
-        >
+        <Button smallPadding={true} onclick={() => (channelOverlayOpen = true)}>
+          <Plus size={20} /> Add channels...
+        </Button>
       {/if}
 
       {#each dataState.pageSettings.global_ignored_channels as channel (channel)}

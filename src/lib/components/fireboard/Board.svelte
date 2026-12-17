@@ -1,21 +1,21 @@
 <script lang="ts">
   import { fly } from 'svelte/transition';
 
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import ChannelButton from '$lib/components/ui/discord/ChannelButton.svelte';
-  import EmojiPicker from '$lib/components/pickers/EmojiPicker.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import NumberInput from '$lib/components/ui/inputs/Number.svelte';
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import ChannelTile from '$lib/components/ui/discord/ChannelTile.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import ChannelButton from '#lib/components/ui/discord/ChannelButton.svelte';
+  import EmojiPicker from '#lib/components/pickers/EmojiPicker.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import NumberInput from '#lib/components/ui/inputs/Number.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import ChannelTile from '#lib/components/ui/discord/ChannelTile.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
   import { Trash, Menu } from '@lucide/svelte';
 
-  import type { ServerBranding, ServerInfo } from '$lib/interfaces/serverInfo';
-  import type { FireboardBoardSchema } from '$lib/validators/fireboard';
+  import type { ServerBranding, ServerInfo } from '#lib/interfaces/serverInfo.ts';
+  import type { FireboardBoardSchema } from '#lib/validators/fireboard.ts';
 
   let {
     board = $bindable(),
@@ -78,8 +78,10 @@
           <Button
             class="border-2 border-zinc-600! bg-zinc-700!"
             smallPadding={true}
-            onclick={() => (channelPickerOpen = true)}>Add channels...</Button
+            onclick={() => (channelPickerOpen = true)}
           >
+            Add channels...
+          </Button>
         {/if}
 
         {#each board.ignored_channels as channel (channel)}
@@ -103,8 +105,10 @@
           <Button
             class="border-2 border-zinc-600! bg-zinc-700!"
             smallPadding={true}
-            onclick={() => (rolePickerOpen = true)}>Add roles...</Button
+            onclick={() => (rolePickerOpen = true)}
           >
+            Add roles...
+          </Button>
         {/if}
 
         {#each board.ignored_roles as role (role)}

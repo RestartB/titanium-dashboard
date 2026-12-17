@@ -1,15 +1,15 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
-  import { getLeaderboard } from '$lib/remote/lb.remote';
+  import { getLeaderboard } from '#lib/remote/lb.remote.ts';
 
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import Pagination from '$lib/components/ui/Pagination.svelte';
-  import Avatar from '$lib/components/ui/Avatar.svelte';
-  import LogIn from '$lib/components/ui/discord/LogIn.svelte';
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import logo from '$lib/assets/logo.png';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import Pagination from '#lib/components/ui/Pagination.svelte';
+  import Avatar from '#lib/components/ui/Avatar.svelte';
+  import LogIn from '#lib/components/ui/discord/LogIn.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import logo from '#lib/assets/logo.png';
   import { LoaderCircle, Trophy, X } from '@lucide/svelte';
 
   const { data } = $props();

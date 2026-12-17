@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { DiscordPermission } from '$lib/helpers/discord';
+  import { DiscordPermission } from '#lib/helpers/discord.ts';
 
-  import { Row, ToggleRow, AnchorRow } from '$lib/components/ui/row';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import NumberInput from '$lib/components/ui/inputs/Number.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import Beta from '$lib/components/ui/Beta.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import Assistant from '$lib/components/permissions/Assistant.svelte';
-  import PermRow from '$lib/components/permissions/PermRow.svelte';
-  import Tip from '$lib/components/ui/Tip.svelte';
-  import TextArea from '$lib/components/ui/inputs/TextArea.svelte';
+  import { Row, ToggleRow, AnchorRow } from '#lib/components/ui/row/index.ts';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import NumberInput from '#lib/components/ui/inputs/Number.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import Beta from '#lib/components/ui/Beta.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import Assistant from '#lib/components/permissions/Assistant.svelte';
+  import PermRow from '#lib/components/permissions/PermRow.svelte';
+  import Tip from '#lib/components/ui/Tip.svelte';
+  import TextArea from '#lib/components/ui/inputs/TextArea.svelte';
   import { ChevronRight, Book } from '@lucide/svelte';
 
   const { data } = $props();

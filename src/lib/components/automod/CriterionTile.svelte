@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Cog, X } from '@lucide/svelte';
   import CriterionPreferences from './CriterionPreferences.svelte';
-  import type { AutomodCriterionSchema } from '$lib/validators/automod';
+  import type { AutomodCriterionSchema } from '#lib/validators/automod.ts';
 
   let {
     criterion = $bindable(),

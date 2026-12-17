@@ -1,15 +1,15 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
 
-  import Saver from '$lib/components/Saver.svelte';
-  import LimitPill from '$lib/components/ui/LimitPill.svelte';
-  import QuickResponse from '$lib/components/tags/QuickResponse.svelte';
-  import ChannelTile from '$lib/components/ui/discord/ChannelTile.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Row from '$lib/components/ui/row/Row.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import LimitPill from '#lib/components/ui/LimitPill.svelte';
+  import QuickResponse from '#lib/components/tags/QuickResponse.svelte';
+  import ChannelTile from '#lib/components/ui/discord/ChannelTile.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
   import { ChevronLeft, Plus } from '@lucide/svelte';
 
   const { data } = $props();
@@ -39,7 +39,7 @@
 
 <Saver {data} page="tags" bind:dataState />
 
-<a href={resolve(`/guild/${data.serverBranding.id}/tags`)} class="back-button group flex w-fit items-center">
+<a href={resolve(`guild/${data.serverBranding.id}/tags`)} class="back-button group flex w-fit items-center">
   <ChevronLeft
     size={32}
     class="shrink-0 -translate-x-2 transition-transform duration-200 ease-in-out group-hover:-translate-x-3"
@@ -63,8 +63,7 @@
   <div class="flex flex-wrap gap-2">
     {#if dataState.pageSettings.global_ignored_channels.length < 100}
       <Button smallPadding={true} onclick={() => (channelOverlayOpen = true)}>
-        <Plus size={20} />
-        Add channels...
+        <Plus size={20} /> Add channels...
       </Button>
     {/if}
 

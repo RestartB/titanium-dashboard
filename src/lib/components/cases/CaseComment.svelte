@@ -1,14 +1,14 @@
 <script lang="ts">
   import { refreshAll } from '$app/navigation';
-  import { deleteComment, editComment } from '$lib/remote/cases.remote';
-  import { defaultPfpUrl } from '$lib/helpers/discord';
+  import { deleteComment, editComment } from '#lib/remote/cases.remote.ts';
+  import { defaultPfpUrl } from '#lib/helpers/discord.ts';
 
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
   import { CircleAlert, CircleCheck, Pencil, Send, Trash, X } from '@lucide/svelte';
 
-  import type { ModerationCase, ModerationCaseComment } from '$lib/interfaces/moderation';
-  import type { UserInfo } from '$lib/interfaces/userInfo';
+  import type { ModerationCase, ModerationCaseComment } from '#lib/interfaces/moderation.ts';
+  import type { UserInfo } from '#lib/interfaces/userInfo.ts';
 
   const {
     comment,
@@ -59,9 +59,9 @@
         <p class="font-bold">
           {#if comment.creator_name}
             {comment.creator_display}
-            <span class="font-normal"
-              >(@{comment.creator_name}{comment.creator_discrim ? `#${comment.creator_discrim}` : ''})</span
-            >
+            <span class="font-normal">
+              (@{comment.creator_name}{comment.creator_discrim ? `#${comment.creator_discrim}` : ''})
+            </span>
           {:else}
             {comment.creator_id}
           {/if}

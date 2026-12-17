@@ -4,8 +4,8 @@
   import { onNavigate } from '$app/navigation';
   import { page } from '$app/state';
 
-  import favicon from '$lib/assets/logo-rounded.svg';
-  import Header from '$lib/components/Header.svelte';
+  import favicon from '#lib/assets/logo-rounded.svg';
+  import Header from '#lib/components/Header.svelte';
 
   let { children, data } = $props();
 
@@ -49,6 +49,7 @@
   }
 
   onNavigate((navigation) => {
+    if (navigation.shallow && navigation.type === 'goto') return;
     if (!document.startViewTransition) return;
     if (!navigation.to || !navigation.from) return;
     if (navigation.to.url.href === navigation.from.url.href) return;

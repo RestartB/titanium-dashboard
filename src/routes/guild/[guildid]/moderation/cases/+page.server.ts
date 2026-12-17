@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import type { CasesResponse } from '$lib/interfaces/moderation';
+import type { CasesResponse } from '#lib/interfaces/moderation.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

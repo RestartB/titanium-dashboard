@@ -3,7 +3,7 @@ import { createClient } from '@libsql/client';
 import * as schema from './schema';
 
 // Import DATABASE_URL directly from the environment
-import { DATABASE_URL } from '$env/static/private';
+import { DATABASE_URL } from '$app/env/private';
 import path from 'path';
 if (!DATABASE_URL) throw new Error('DATABASE_URL is not set');
 

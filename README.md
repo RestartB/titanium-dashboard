@@ -6,6 +6,7 @@ This repo contains [Titanium](https://github.com/RestartB/titanium)'s web dashbo
 > Due to developer workload, I am only accepting PRs for minor features or bug fixes at this time. Please create an issue or discussion first in the main [Titanium](https://github.com/RestartB/titanium/tree/v2) repo before creating a PR, to allow me to review your request.
 
 ## Reporting issues
+
 Found an issue in the dashboard? Please report it in [Titanium's GitHub repo](https://github.com/RestartB/titanium/issues).
 
 ## Running in production

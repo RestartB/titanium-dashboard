@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
-import { TITANIUM_API_URL } from '$env/static/private';
-import * as validators from '$lib/validators';
+import { TITANIUM_API_URL } from '$app/env/private';
+import * as validators from '#lib/validators/index.ts';
 
 import type { RequestHandler } from './$types';
 

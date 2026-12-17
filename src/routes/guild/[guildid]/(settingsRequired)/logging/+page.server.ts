@@ -1,8 +1,8 @@
-import { TITANIUM_API_URL } from '$env/static/private';
+import { TITANIUM_API_URL } from '$app/env/private';
 
 import type { PageServerLoad } from './$types';
-import type { LoggingEvent } from '$lib/interfaces/logging';
-import type { LoggingConfigSchema } from '$lib/validators/logging';
+import type { LoggingEvent } from '#lib/interfaces/logging.ts';
+import type { LoggingConfigSchema } from '#lib/validators/logging.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

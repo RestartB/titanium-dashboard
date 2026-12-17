@@ -1,12 +1,11 @@
 import { redirect, json, error } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
-import { checkToken, deleteToken } from '$lib/server/token';
-import { apiLimit } from '$lib/server/limits';
-import { isGuildId, isSafePathSegment } from '$lib/helpers/path';
-import { dev } from '$app/environment';
-
-import { TITANIUM_API_URL } from '$env/static/private';
+import { checkToken, deleteToken } from '#lib/server/token.ts';
+import { apiLimit } from '#lib/server/limits.ts';
+import { isGuildId, isSafePathSegment } from '#lib/helpers/path.ts';
+import { dev } from '$app/env';
+import { TITANIUM_API_URL } from '$app/env/private';
 
 interface PermCacheEntry {
   expiresAt: number;
@@ -31,7 +30,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   if (!dev) {
     event.setHeaders({
       'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'SAMEORIGIN',
+      'X-Frame-Options': 'SAMEORIGIN'
     });
   }
 
@@ -40,8 +39,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   const routeId = event.route.id ?? '';
   const isApi = routeId.startsWith('/api/');
   const isGuildApi = routeId === '/api/guild/[guildid]' || routeId.startsWith('/api/guild/[guildid]/');
-  const isGuildRoute =
-    isGuildApi || routeId === '/guild/[guildid]' || routeId.startsWith('/guild/[guildid]/');
+  const isGuildRoute = isGuildApi || routeId === '/guild/[guildid]' || routeId.startsWith('/guild/[guildid]/');
   const guildId = event.params.guildid;
 
   if (Object.values(event.params).some((value) => !isSafePathSegment(value))) {

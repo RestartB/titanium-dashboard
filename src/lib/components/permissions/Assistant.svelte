@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { hasDiscordPermission } from '$lib/helpers/discord';
+  import { hasDiscordPermission } from '#lib/helpers/discord.ts';
 
-  import Collapsible from '$lib/components/ui/Collapsible.svelte';
-  import Row from '$lib/components/ui/row/Row.svelte';
+  import Collapsible from '#lib/components/ui/Collapsible.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
   import { Check, CircleAlert } from '@lucide/svelte';
 
   import type { Snippet } from 'svelte';

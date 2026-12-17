@@ -1,9 +1,9 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
   import { Smile, Paperclip, TextAlignStart, WholeWord, MessageCircle, Link, Dice5 } from '@lucide/svelte';
 
   import type { Component } from 'svelte';
-  import type { AutomodCriterionSchema, AutomodRuleSchema } from '$lib/validators/automod';
+  import type { AutomodCriterionSchema, AutomodRuleSchema } from '#lib/validators/automod.ts';
 
   let { rule = $bindable(), overlayOpen = $bindable(true) }: { rule: AutomodRuleSchema; overlayOpen?: boolean } =
     $props();

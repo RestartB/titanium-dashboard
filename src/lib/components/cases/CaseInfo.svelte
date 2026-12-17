@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { createComment } from '$lib/remote/cases.remote';
-  import { defaultPfpUrl } from '$lib/helpers/discord';
+  import { createComment } from '#lib/remote/cases.remote.ts';
+  import { defaultPfpUrl } from '#lib/helpers/discord.ts';
   import format from 'format-duration';
 
-  import Alert from '$lib/components/ui/Alert.svelte';
-  import Avatar from '$lib/components/ui/Avatar.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
+  import Avatar from '#lib/components/ui/Avatar.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
   import { TriangleAlert, VolumeOff, UserRoundX, Hammer, CircleAlert, CircleCheck, Send } from '@lucide/svelte';
 
-  import type { ModerationCase } from '$lib/interfaces/moderation';
-  import type { UserInfo } from '$lib/interfaces/userInfo';
+  import type { ModerationCase } from '#lib/interfaces/moderation.ts';
+  import type { UserInfo } from '#lib/interfaces/userInfo.ts';
   import CaseComment from './CaseComment.svelte';
 
   const { case: caseData, guild, userData }: { case: ModerationCase; guild: string; userData: UserInfo } = $props();

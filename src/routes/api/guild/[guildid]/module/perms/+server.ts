@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
-import { TITANIUM_API_URL } from '$env/static/private';
+import { TITANIUM_API_URL } from '$app/env/private';
 
-import { guildPermissionsSchema } from '$lib/validators';
+import { guildPermissionsSchema } from '#lib/validators/index.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {

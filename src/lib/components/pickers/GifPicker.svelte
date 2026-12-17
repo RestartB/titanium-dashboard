@@ -2,13 +2,12 @@
   import { onMount } from 'svelte';
   import { slide, fade } from 'svelte/transition';
 
-  import { getGifCategories, getTrendingGifs, searchGifs } from '$lib/remote/gifs.remote';
+  import { getGifCategories, getTrendingGifs, searchGifs } from '#lib/remote/gifs.remote.ts';
 
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
   import { ChevronLeft, TrendingUp } from '@lucide/svelte';
-
-  import type { RemoteQuery } from '@sveltejs/kit';
-  import type { GifResults, GifCategoriesResult } from '$lib/interfaces/gif';
+  import type { RemoteQuery } from '$app/server';
+  import type { GifResults, GifCategoriesResult } from '#lib/interfaces/gif.ts';
 
   let {
     selectedGif = $bindable(),
@@ -181,7 +180,9 @@
               <p class="absolute top-0 left-0 z-20 flex h-full w-full items-center justify-center text-xl font-bold">
                 {category.category}
               </p>
+
               <div class="absolute top-0 left-0 z-10 h-full w-full bg-black/60"></div>
+
               <div
                 class="absolute top-0 left-0 h-full w-full transition-all group-hover:blur-sm"
                 style:background-image="url({category.preview_url})"

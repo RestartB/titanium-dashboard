@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import type { BouncerConfigSchema } from '$lib/validators/bouncer';
+import type { BouncerConfigSchema } from '#lib/validators/bouncer.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

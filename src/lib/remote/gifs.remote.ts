@@ -4,11 +4,11 @@ import { error } from '@sveltejs/kit';
 import { createHash } from 'node:crypto';
 
 import { z } from 'zod';
-import { remoteCheckToken } from '$lib/server/token';
-import { apiLimit } from '$lib/server/limits';
+import { remoteCheckToken } from '#lib/server/token.ts';
+import { apiLimit } from '#lib/server/limits.ts';
 
-import { KLIPY_KEY } from '$env/static/private';
-import type { GifResults, GifCategoriesResult } from '$lib/interfaces/gif';
+import { KLIPY_KEY } from '$app/env/private';
+import type { GifResults, GifCategoriesResult } from '#lib/interfaces/gif.ts';
 
 export const getGifCategories = query(z.object({ region: z.string() }), async ({ region }) => {
   const event = getRequestEvent();

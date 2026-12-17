@@ -1,5 +1,5 @@
 import { error, json } from '@sveltejs/kit';
-import { TITANIUM_API_URL } from '$env/static/private';
+import { TITANIUM_API_URL } from '$app/env/private';
 
 import type { RequestHandler } from './$types';
 

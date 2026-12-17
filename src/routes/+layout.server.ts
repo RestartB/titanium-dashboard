@@ -1,7 +1,7 @@
-import { checkToken } from '$lib/server/token';
+import { checkToken } from '#lib/server/token.ts';
 
 import type { LayoutServerLoad } from './$types';
-import type { UserInfo } from '$lib/interfaces/userInfo';
+import type { UserInfo } from '#lib/interfaces/userInfo.ts';
 
 export const load: LayoutServerLoad = async (event) => {
   let userData: UserInfo | null = null;

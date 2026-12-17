@@ -1,6 +1,6 @@
 <script lang="ts">
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import type { RoleInfo } from '$lib/interfaces/serverInfo';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import type { RoleInfo } from '#lib/interfaces/serverInfo.ts';
 
   let overlayOpen = $state(false);
 

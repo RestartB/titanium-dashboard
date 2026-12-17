@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import type { ServerCountersConfigSchema } from '$lib/validators/serverCounters';
+import type { ServerCountersConfigSchema } from '#lib/validators/serverCounters.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

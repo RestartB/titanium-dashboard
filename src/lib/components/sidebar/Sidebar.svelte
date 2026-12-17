@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import type { ServerBranding } from '$lib/interfaces/serverInfo';
+  import type { ServerBranding } from '#lib/interfaces/serverInfo.ts';
 
   import {
     House,
@@ -19,7 +19,7 @@
     ThumbsUp
   } from '@lucide/svelte';
   import Tile from './Tile.svelte';
-  import Avatar from '$lib/components/ui/Avatar.svelte';
+  import Avatar from '#lib/components/ui/Avatar.svelte';
 
   const { serverBranding }: { serverBranding: ServerBranding } = $props();
   const serverId = serverBranding.id;

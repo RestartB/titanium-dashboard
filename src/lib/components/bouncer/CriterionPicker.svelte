@@ -1,9 +1,9 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
 
   import { ALargeSmall, Tag, Clock, User, Bot } from '@lucide/svelte';
   import type { Component } from 'svelte';
-  import type { BouncerCriterionSchema, BouncerRuleSchema } from '$lib/validators/bouncer';
+  import type { BouncerCriterionSchema, BouncerRuleSchema } from '#lib/validators/bouncer.ts';
 
   let { rule = $bindable(), overlayOpen = $bindable(true) }: { rule: BouncerRuleSchema; overlayOpen?: boolean } =
     $props();

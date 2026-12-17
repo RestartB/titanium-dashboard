@@ -1,9 +1,9 @@
-import { db } from '$lib/server/db';
-import { token } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { token } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 
-import { decrypt } from '$lib/server/crypto';
-import { env } from '$env/dynamic/private';
+import { decrypt } from '#lib/server/crypto.ts';
+import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET } from '$app/env/private';
 
 import { error, type RequestEvent } from '@sveltejs/kit';
 import type { InferSelectModel } from 'drizzle-orm';
@@ -54,8 +54,8 @@ async function deleteToken(tokenId: string, discordToken: string | undefined) {
       'Content-Type': 'application/x-www-form-urlencoded'
     },
     body: new URLSearchParams({
-      client_id: env.DISCORD_CLIENT_ID,
-      client_secret: env.DISCORD_CLIENT_SECRET,
+      client_id: DISCORD_CLIENT_ID,
+      client_secret: DISCORD_CLIENT_SECRET,
       token: discordToken,
       token_type_hint: 'access_token'
     })

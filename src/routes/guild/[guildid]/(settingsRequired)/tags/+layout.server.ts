@@ -1,5 +1,5 @@
 import type { LayoutServerLoad } from './$types';
-import type { TagsConfigSchema } from '$lib/validators';
+import type { TagsConfigSchema } from '#lib/validators/index.ts';
 
 export const load: LayoutServerLoad = async ({ locals, fetch }) => {
   // Get data

@@ -1,17 +1,17 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { getTags, editTag, deleteTag } from '$lib/remote/tags.remote';
-  import { editTagSchema } from '$lib/validators/tags';
+  import { getTags, editTag, deleteTag } from '#lib/remote/tags.remote.ts';
+  import { editTagSchema } from '#lib/validators/tags.ts';
 
-  import ButtonRow from '$lib/components/ui/row/ButtonRow.svelte';
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import TagForm from '$lib/components/tags/TagForm.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
+  import ButtonRow from '#lib/components/ui/row/ButtonRow.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import TagForm from '#lib/components/tags/TagForm.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
 
-  import PreviewComponent from '$lib/components/cv2/PreviewComponent.svelte';
+  import PreviewComponent from '#lib/components/cv2/PreviewComponent.svelte';
   import { Code } from '@lucide/svelte';
 
-  import type { Tag } from '$lib/interfaces/tags';
+  import type { Tag } from '#lib/interfaces/tags.ts';
 
   const { tag, guildId }: { tag: Tag; guildId: string } = $props();
 

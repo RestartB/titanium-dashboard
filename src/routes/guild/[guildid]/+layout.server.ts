@@ -1,8 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
 
 import type { LayoutServerLoad } from './$types';
-import type { ServerBranding, ServerInfo } from '$lib/interfaces/serverInfo';
-import type { GuildSettingsSchema } from '$lib/validators/settings';
+import type { ServerBranding, ServerInfo } from '#lib/interfaces/serverInfo.ts';
+import type { GuildSettingsSchema } from '#lib/validators/settings.ts';
 
 export const load: LayoutServerLoad = async ({ locals, fetch, route }) => {
   // Get data
@@ -17,10 +17,7 @@ export const load: LayoutServerLoad = async ({ locals, fetch, route }) => {
 
   let serverInfo: ServerInfo | undefined;
   let serverSettings: GuildSettingsSchema | undefined;
-  if (
-    route.id !== '/guild/[guildid]/moderation/cases' &&
-    route.id !== '/guild/[guildid]/moderation/cases/[case]'
-  ) {
+  if (route.id !== '/guild/[guildid]/moderation/cases' && route.id !== '/guild/[guildid]/moderation/cases/[case]') {
     const infoRequest = await fetch('/api/guild/' + locals.guildId + '/info');
     if (!infoRequest.ok) {
       if (infoRequest.status === 404 || infoRequest.status === 403) {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
 
   import {
     Trash,
@@ -16,8 +16,8 @@
   } from '@lucide/svelte';
 
   import type { Component } from 'svelte';
-  import type { AutomodActionSchema, AutomodRuleSchema } from '$lib/validators/automod';
-  import type { BouncerActionSchema, BouncerRuleSchema } from '$lib/validators/bouncer';
+  import type { AutomodActionSchema, AutomodRuleSchema } from '#lib/validators/automod.ts';
+  import type { BouncerActionSchema, BouncerRuleSchema } from '#lib/validators/bouncer.ts';
 
   let {
     type = 'automod',

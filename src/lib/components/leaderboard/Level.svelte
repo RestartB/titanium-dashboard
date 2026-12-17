@@ -1,13 +1,13 @@
 <script lang="ts">
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import NumberInput from '$lib/components/ui/inputs/Number.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import NumberInput from '#lib/components/ui/inputs/Number.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
   import { Save, X, Pen, Trash, Plus } from '@lucide/svelte';
 
-  import type { LeaderboardLevelSchema } from '$lib/validators';
-  import type { ServerInfo } from '$lib/interfaces/serverInfo';
+  import type { LeaderboardLevelSchema } from '#lib/validators/index.ts';
+  import type { ServerInfo } from '#lib/interfaces/serverInfo.ts';
 
   let {
     level = $bindable(),

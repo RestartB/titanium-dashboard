@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import type { GuildPermissionsSchema } from '$lib/validators/settings';
+import type { GuildPermissionsSchema } from '#lib/validators/settings.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

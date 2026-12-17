@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { DATABASE_SECRET } from '$env/static/private';
+import { DATABASE_SECRET } from '$app/env/private';
 
 const ALGORITHM = 'aes-256-gcm';
 

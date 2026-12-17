@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import type { CategoryInfo } from '$lib/interfaces/serverInfo';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import type { CategoryInfo } from '#lib/interfaces/serverInfo.ts';
   import ChannelContent from './ChannelContent.svelte';
 
   let overlayOpen = $state(false);

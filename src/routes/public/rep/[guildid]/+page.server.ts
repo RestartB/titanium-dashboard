@@ -1,12 +1,12 @@
 import { error } from '@sveltejs/kit';
-import { titaniumRequest } from '$lib/helpers/titanium';
-import { remoteCheckToken } from '$lib/server/token';
-import { TITANIUM_API_URL } from '$env/static/private';
+import { titaniumRequest } from '#lib/helpers/titanium.ts';
+import { remoteCheckToken } from '#lib/server/token.ts';
+import { TITANIUM_API_URL } from '$app/env/private';
 
 import type { PageServerLoad } from './$types';
-import type { ServerBranding } from '$lib/interfaces/serverInfo';
-import type { GuildSettingsSchema } from '$lib/validators/settings';
-import type { RepConfigSchema } from '$lib/validators';
+import type { ServerBranding } from '#lib/interfaces/serverInfo.ts';
+import type { GuildSettingsSchema } from '#lib/validators/settings.ts';
+import type { RepConfigSchema } from '#lib/validators/index.ts';
 
 export const load: PageServerLoad = async (event) => {
   if (!event.params.guildid) {
@@ -23,6 +23,7 @@ export const load: PageServerLoad = async (event) => {
   const guildModules = (await titaniumRequest(
     `${TITANIUM_API_URL}/guild/${event.params.guildid}/settings`
   )) as GuildSettingsSchema;
+
   if (!guildModules.modules.rep) {
     return { enabled: false };
   }
@@ -30,6 +31,7 @@ export const load: PageServerLoad = async (event) => {
   const repSettings = (await titaniumRequest(
     `${TITANIUM_API_URL}/guild/${event.params.guildid}/module/rep`
   )) as RepConfigSchema;
+
   if (!repSettings.web_leaderboard_enabled) {
     return { enabled: false };
   }

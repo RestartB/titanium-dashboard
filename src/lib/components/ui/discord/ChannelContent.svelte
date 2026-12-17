@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { CategoryInfo } from '$lib/interfaces/serverInfo';
+  import type { CategoryInfo } from '#lib/interfaces/serverInfo.ts';
   import { CircleQuestionMark, Hash, Megaphone, MessagesSquare, Podcast, Volume2 } from '@lucide/svelte';
   import type { Component } from 'svelte';
 

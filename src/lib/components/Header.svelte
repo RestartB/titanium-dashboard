@@ -4,13 +4,13 @@
   import { afterNavigate } from '$app/navigation';
   import { fade, fly } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
-  import { sidebarState } from '$lib/states/sidebar.svelte';
+  import { sidebarState } from '#lib/states/sidebar.svelte.ts';
 
-  import Avatar from '$lib/components/ui/Avatar.svelte';
+  import Avatar from '#lib/components/ui/Avatar.svelte';
   import { PanelLeft, X, Menu, Server, LifeBuoy, LogOut, LogIn, LoaderCircle } from '@lucide/svelte';
-  import logo from '$lib/assets/logo.svg';
+  import logo from '#lib/assets/logo.svg';
 
-  import type { UserInfo } from '$lib/interfaces/userInfo';
+  import type { UserInfo } from '#lib/interfaces/userInfo.ts';
 
   const { userData }: { userData?: UserInfo | null | undefined } = $props();
   const shortUserData = userData?.userData;
@@ -19,7 +19,9 @@
   let width = $state(0);
   let pageWithSidebar = $derived(page.url.pathname.startsWith('/guild/'));
 
-  afterNavigate(() => {
+  afterNavigate(({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     menuOpen = false;
   });
 
@@ -76,8 +78,9 @@
         target="_blank"
         rel="noopener noreferrer"
         class="hidden h-full items-center border-y-transparent border-b-zinc-500 px-2 transition-all hover:border-y-4 xs:flex"
-        >Support</a
       >
+        Support
+      </a>
     </div>
 
     <div class="ml-auto flex max-w-fit items-center gap-2 overflow-hidden">

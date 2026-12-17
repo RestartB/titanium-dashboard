@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Row, ToggleRow } from '$lib/components/ui/row';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import WordTile from '$lib/components/ui/WordTile.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
+  import { Row, ToggleRow } from '#lib/components/ui/row/index.ts';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import WordTile from '#lib/components/ui/WordTile.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
 
   const { data } = $props();
   let dataState = $state(data);

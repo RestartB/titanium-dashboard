@@ -1,5 +1,5 @@
 import { Link, TextAlignStart, Image, SeparatorHorizontal } from '@lucide/svelte';
-import type { ComponentMeta, ValidCids, ViewComponent } from '$lib/interfaces/cv2';
+import type { ComponentMeta, ValidCids, ViewComponent } from '#lib/interfaces/cv2.ts';
 
 function validateID(id: string) {
   return /^\d{15,20}$/.test(id);

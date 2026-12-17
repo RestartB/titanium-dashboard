@@ -1,11 +1,11 @@
 import { error } from '@sveltejs/kit';
-import { tagLinkLimit } from '$lib/server/limits';
-import { TITANIUM_API_URL } from '$env/static/private';
+import { tagLinkLimit } from '#lib/server/limits.ts';
+import { TITANIUM_API_URL } from '$app/env/private';
 
 import z from 'zod';
 
 import type { PageServerLoad } from './$types';
-import type { TagSessionData } from '$lib/interfaces/tags';
+import type { TagSessionData } from '#lib/interfaces/tags.ts';
 
 export const load: PageServerLoad = async (event) => {
   const submitKey = event.cookies.get('submitKey');

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { defaultPfpUrl } from '$lib/helpers/discord';
+  import { defaultPfpUrl } from '#lib/helpers/discord.ts';
 
   import { Tooltip } from 'flowbite-svelte';
   import { TriangleAlert, VolumeOff, UserRoundX, Hammer } from '@lucide/svelte';
 
-  import type { ModerationCase } from '$lib/interfaces/moderation';
+  import type { ModerationCase } from '#lib/interfaces/moderation.ts';
 
   const icons = {
     warn: TriangleAlert,

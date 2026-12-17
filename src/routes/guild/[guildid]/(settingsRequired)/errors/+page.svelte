@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Error from '$lib/components/errors/Error.svelte';
-  import Pagination from '$lib/components/ui/Pagination.svelte';
-  import type { ErrorLogs } from '$lib/interfaces/serverInfo';
+  import Error from '#lib/components/errors/Error.svelte';
+  import Pagination from '#lib/components/ui/Pagination.svelte';
+  import type { ErrorLogs } from '#lib/interfaces/serverInfo.ts';
 
   const { data } = $props();
 

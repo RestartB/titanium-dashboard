@@ -1,6 +1,6 @@
 <script lang="ts">
   import { X } from '@lucide/svelte';
-  import type { RoleInfo } from '$lib/interfaces/serverInfo';
+  import type { RoleInfo } from '#lib/interfaces/serverInfo.ts';
 
   let { role, deleteThis = () => {} }: { role: RoleInfo | string; deleteThis: () => void } = $props();
 </script>

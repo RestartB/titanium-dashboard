@@ -1,6 +1,6 @@
-import { TITANIUM_API_URL } from '$env/static/private';
-import { titaniumRequest } from '$lib/helpers/titanium';
-import type { TagsId } from '$lib/interfaces/tags';
+import { TITANIUM_API_URL } from '$app/env/private';
+import { titaniumRequest } from '#lib/helpers/titanium.ts';
+import type { TagsId } from '#lib/interfaces/tags.ts';
 import type { PageServerLoad } from './$types';
 
 type TagIdsResponse = {

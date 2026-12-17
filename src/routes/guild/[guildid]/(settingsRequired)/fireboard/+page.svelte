@@ -1,20 +1,20 @@
 <script lang="ts">
   import { flip } from 'svelte/animate';
 
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import Board from '$lib/components/fireboard/Board.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import LimitPill from '$lib/components/ui/LimitPill.svelte';
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import ChannelTile from '$lib/components/ui/discord/ChannelTile.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import Board from '#lib/components/fireboard/Board.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import LimitPill from '#lib/components/ui/LimitPill.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import ChannelTile from '#lib/components/ui/discord/ChannelTile.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
   import { Plus } from '@lucide/svelte';
 
-  import type { FireboardBoardSchema } from '$lib/validators/fireboard';
+  import type { FireboardBoardSchema } from '#lib/validators/fireboard.ts';
 
   let { data } = $props();
   let dataState = $state(data);
@@ -84,9 +84,9 @@
 
     <div class="flex flex-wrap gap-2">
       {#if dataState.pageSettings.global_ignored_channels.length < 100}
-        <Button smallPadding={true} onclick={() => (channelOverlayOpen = true)}
-          ><Plus size={20} /> Add channels...</Button
-        >
+        <Button smallPadding={true} onclick={() => (channelOverlayOpen = true)}>
+          <Plus size={20} /> Add channels...
+        </Button>
       {/if}
 
       {#each dataState.pageSettings.global_ignored_channels as channel (channel)}

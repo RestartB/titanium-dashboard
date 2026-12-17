@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { validateID } from '$lib/helpers/discord';
+import { validateID } from '#lib/helpers/discord.ts';
 
 export const fireboardBoardSchema = z
   .object({

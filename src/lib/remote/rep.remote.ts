@@ -1,15 +1,15 @@
 import { query, getRequestEvent } from '$app/server';
 import { error } from '@sveltejs/kit';
-import { titaniumRequest } from '$lib/helpers/titanium';
-import { remoteCheckToken } from '$lib/server/token';
-import { leaderboardLimit } from '$lib/server/limits';
+import { titaniumRequest } from '#lib/helpers/titanium.ts';
+import { remoteCheckToken } from '#lib/server/token.ts';
+import { leaderboardLimit } from '#lib/server/limits.ts';
 
 import { z } from 'zod';
-import { isGuildId } from '$lib/helpers/path';
+import { isGuildId } from '#lib/helpers/path.ts';
 
-import { TITANIUM_API_URL } from '$env/static/private';
-import type { RepResponse } from '$lib/interfaces/rep';
-import type { GuildSettingsSchema, RepConfigSchema } from '$lib/validators';
+import { TITANIUM_API_URL } from '$app/env/private';
+import type { RepResponse } from '#lib/interfaces/rep.ts';
+import type { GuildSettingsSchema, RepConfigSchema } from '#lib/validators/index.ts';
 
 export const getRepLeaderboard = query(
   z.object({
@@ -33,6 +33,7 @@ export const getRepLeaderboard = query(
     const guildModules = (await titaniumRequest(
       `${TITANIUM_API_URL}/guild/${guildId}/settings`
     )) as GuildSettingsSchema;
+
     if (!guildModules.modules.rep) {
       error(404, 'Leaderboard is disabled');
     }
@@ -54,6 +55,7 @@ export const getRepLeaderboard = query(
     const data = (await titaniumRequest(
       `${TITANIUM_API_URL}/guild/${guildId}/rep?limit=${limit}&offset=${offset}`
     )) as RepResponse;
+
     return data;
   }
 );

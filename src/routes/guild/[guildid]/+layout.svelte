@@ -1,19 +1,21 @@
 <script lang="ts">
-  import { sidebarState } from '$lib/states/sidebar.svelte';
+  import { sidebarState } from '#lib/states/sidebar.svelte.ts';
   import { afterNavigate } from '$app/navigation';
   import { page, navigating } from '$app/state';
   import { fade } from 'svelte/transition';
 
-  import Sidebar from '$lib/components/sidebar/Sidebar.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
-  import FeatureAnnouncer from '$lib/components/Announcer.svelte';
+  import Sidebar from '#lib/components/sidebar/Sidebar.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
+  import FeatureAnnouncer from '#lib/components/Announcer.svelte';
 
   let { children, data } = $props();
 
   let serverBranding = data.serverBranding;
   let width: number = $state(840);
 
-  afterNavigate(() => {
+  afterNavigate(({ shallow, type }) => {
+    if (shallow && type === 'goto') return;
+
     sidebarState.open = false;
   });
 
@@ -36,15 +38,14 @@
   <div class="flex w-full max-w-7xl">
     {#if !data.cases_only}
       {#if width >= 840}
-        <div class="hidden w-full max-w-2xs overflow-y-auto sidebar:block">
-          <Sidebar {serverBranding} />
-        </div>
+        <div class="hidden w-full max-w-2xs overflow-y-auto sidebar:block"><Sidebar {serverBranding} /></div>
       {:else if sidebarState.open}
         <div
           class="fixed inset-0 isolate z-50 mt-12 overflow-y-auto bg-black/60 backdrop-blur-lg"
           transition:fade={{ duration: 100 }}
         >
           <div class="absolute inset-0 -z-10" onclick={() => (sidebarState.open = false)} aria-hidden="true"></div>
+
           <Sidebar {serverBranding} />
         </div>
       {/if}

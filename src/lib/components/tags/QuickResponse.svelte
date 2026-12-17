@@ -1,19 +1,19 @@
 <script lang="ts">
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import WordTile from '$lib/components/ui/WordTile.svelte';
-  import TagPicker from '$lib/components/pickers/TagPicker.svelte';
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import ChannelTile from '$lib/components/ui/discord/ChannelTile.svelte';
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import WordTile from '#lib/components/ui/WordTile.svelte';
+  import TagPicker from '#lib/components/pickers/TagPicker.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import ChannelTile from '#lib/components/ui/discord/ChannelTile.svelte';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
   import { Menu, Plus, Trash } from '@lucide/svelte';
 
-  import type { TagQuickResponseSchema } from '$lib/validators/tags';
-  import type { TagsId } from '$lib/interfaces/tags';
-  import type { ServerInfo } from '$lib/interfaces/serverInfo';
+  import type { TagQuickResponseSchema } from '#lib/validators/tags.ts';
+  import type { TagsId } from '#lib/interfaces/tags.ts';
+  import type { ServerInfo } from '#lib/interfaces/serverInfo.ts';
 
   let {
     response = $bindable(),

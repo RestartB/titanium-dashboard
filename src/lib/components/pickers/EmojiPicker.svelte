@@ -2,14 +2,14 @@
   import { onMount, type Component } from 'svelte';
   import Fuse from 'fuse.js';
 
-  import { getEmojiData } from '$lib/remote/emojis.remote';
-  import { emojiData } from '$lib/states/emojis.svelte';
+  import { getEmojiData } from '#lib/remote/emojis.remote.ts';
+  import { emojiData } from '#lib/states/emojis.svelte.ts';
 
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
   import { Smile, UserRound, Cat, Pizza, Earth, Gamepad2, Lamp, Heart, Flag, LoaderCircle } from '@lucide/svelte';
 
   import type { Emoji, MessagesDataset, ShortcodesDataset } from 'emojibase';
-  import type { ServerInfo, EmojiInfo, ServerBranding } from '$lib/interfaces/serverInfo';
+  import type { ServerInfo, EmojiInfo, ServerBranding } from '#lib/interfaces/serverInfo.ts';
 
   let emojis: Emoji[];
   let groupsSubgroups: MessagesDataset | undefined = $state();

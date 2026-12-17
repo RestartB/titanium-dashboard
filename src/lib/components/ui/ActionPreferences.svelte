@@ -1,17 +1,17 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
 
-  import Duration from '$lib/components/ui/inputs/Duration.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
+  import Duration from '#lib/components/ui/inputs/Duration.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
   import Button from './inputs/Button.svelte';
   import RoleTile from './discord/RoleTile.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import EmojiPicker from '$lib/components/pickers/EmojiPicker.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import EmojiPicker from '#lib/components/pickers/EmojiPicker.svelte';
   import { Plus } from '@lucide/svelte';
 
-  import type { ServerBranding, ServerInfo } from '$lib/interfaces/serverInfo';
-  import type { AutomodActionSchema } from '$lib/validators/automod';
-  import type { BouncerActionSchema } from '$lib/validators/bouncer';
+  import type { ServerBranding, ServerInfo } from '#lib/interfaces/serverInfo.ts';
+  import type { AutomodActionSchema } from '#lib/validators/automod.ts';
+  import type { BouncerActionSchema } from '#lib/validators/bouncer.ts';
 
   let {
     actionKind,

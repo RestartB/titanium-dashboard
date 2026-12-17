@@ -3,8 +3,8 @@
   import { fly, slide } from 'svelte/transition';
   import { cubicInOut } from 'svelte/easing';
 
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import Row from '$lib/components/ui/row/Row.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
   import { TriangleAlert, LoaderCircle, Copy, Check, ChevronDown } from '@lucide/svelte';
   import { tick } from 'svelte';
 
@@ -26,6 +26,9 @@
   let isCopied = $state(false);
 
   beforeNavigate(async (nav) => {
+    // @migration-task this might be fine but i'm not sure
+    if (nav.shallow && nav.type === 'goto') return;
+
     if (!hasUnsavedChanges) {
       return;
     }
@@ -211,8 +214,10 @@
                 <button
                   class="min-h-9 cursor-pointer rounded-lg bg-zinc-600 px-2 py-1 transition-all hover:bg-zinc-500 disabled:cursor-not-allowed disabled:opacity-50"
                   onclick={resetChanges}
-                  disabled={loading}>Reset</button
+                  disabled={loading}
                 >
+                  Reset
+                </button>
                 <button
                   class="flex min-h-9 min-w-32 cursor-pointer items-center justify-center rounded-lg bg-green-600 px-2 py-1 transition-all hover:bg-green-500 disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={loading}

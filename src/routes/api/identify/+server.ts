@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { db } from '$lib/server/db';
-import { token } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { token } from '#lib/server/db/schema.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ locals, cookies }) => {

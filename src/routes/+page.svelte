@@ -1,22 +1,23 @@
 <script lang="ts">
+  import type { HttpError } from '@sveltejs/kit';
+  import type { RemoteQuery } from '$app/server';
   import { onMount } from 'svelte';
   import { resolve } from '$app/paths';
-  import { getUserGuilds } from '$lib/remote/guilds.remote';
-  import { localStorageAvailable } from '$lib/helpers/storage';
+  import { getUserGuilds } from '#lib/remote/guilds.remote.ts';
+  import { localStorageAvailable } from '#lib/helpers/storage.ts';
 
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
-  import Avatar from '$lib/components/ui/Avatar.svelte';
-  import LogIn from '$lib/components/ui/discord/LogIn.svelte';
-  import logo from '$lib/assets/logo.svg';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
+  import Avatar from '#lib/components/ui/Avatar.svelte';
+  import LogIn from '#lib/components/ui/discord/LogIn.svelte';
+  import logo from '#lib/assets/logo.svg';
 
   import { RefreshCw, Plus, ChevronRight, Wrench, Rows2, LayoutGrid } from '@lucide/svelte';
 
-  import verified from '$lib/assets/verified.svg';
-  import partner from '$lib/assets/partner.svg';
+  import verified from '#lib/assets/verified.svg';
+  import partner from '#lib/assets/partner.svg';
 
-  import type { DiscordServerResponse } from '$lib/interfaces/serverInfo';
-  import type { HttpError, RemoteQuery } from '@sveltejs/kit';
+  import type { DiscordServerResponse } from '#lib/interfaces/serverInfo.ts';
 
   let { data } = $props();
   let guildsQuery:
@@ -40,7 +41,7 @@
     class="overflow-hidden rounded-md border border-zinc-700 transition-all"
     href={invite
       ? `https://discord.com/oauth2/authorize?client_id=1222612840146407484&permissions=8&integration_type=0&scope=bot&guild_id=${guild.id}`
-      : resolve(`/guild/${guild.id}`)}
+      : resolve(`guild/${guild.id}`)}
     title={guild.name}
     data-sveltekit-preload-data={false}
     class:hover:bg-zinc-700={rowsView}
@@ -175,6 +176,7 @@
           </div>
         {:else if guildsQuery.error}
           <Alert class="m-auto w-fit max-w-2xl bg-red-800/50">
+          <!-- // @migration-task make sure guildsQuery.error is still correct -->
             <p>
               Error loading your guilds: <strong>{(guildsQuery.error as HttpError).body.message}.</strong> Please try again
               in a few minutes.
@@ -183,9 +185,9 @@
         {:else if !guildsQuery.current || (guildsQuery.current?.nonMutualGuilds.length === 0 && guildsQuery.current?.mutualGuilds.length === 0)}
           <Alert class="m-auto w-fit max-w-2xl bg-yellow-800/50">
             <p>
-              <strong
-                >You don't have any guilds where you are an administrator, or where you have moderation permissions.</strong
-              > Once you are an administrator or have moderation permissions in a server, it will appear in this list.
+              <strong>
+                You don't have any guilds where you are an administrator, or where you have moderation permissions.
+              </strong> Once you are an administrator or have moderation permissions in a server, it will appear in this list.
             </p>
           </Alert>
         {:else}

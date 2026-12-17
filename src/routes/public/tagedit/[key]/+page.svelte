@@ -1,15 +1,15 @@
 <script lang="ts">
   import { page } from '$app/state';
 
-  import TagForm from '$lib/components/tags/TagForm.svelte';
-  import Row from '$lib/components/ui/row/Row.svelte';
+  import TagForm from '#lib/components/tags/TagForm.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
   import { Check, CircleAlert, LoaderCircle, Pencil, Tag } from '@lucide/svelte';
-  import { createTag, editTag, startEditSession } from '$lib/remote/tags.remote.js';
-  import { editTagSchema, newTagSchema } from '$lib/validators/tags.js';
+  import { createTag, editTag, startEditSession } from '#lib/remote/tags.remote.js';
+  import { editTagSchema, newTagSchema } from '#lib/validators/tags.js';
 
-  import type { TagSessionData } from '$lib/interfaces/tags';
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
+  import type { TagSessionData } from '#lib/interfaces/tags.ts';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
 
   const { data } = $props();
 

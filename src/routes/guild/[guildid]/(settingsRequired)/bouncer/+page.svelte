@@ -1,22 +1,22 @@
 <script lang="ts">
   import { flip } from 'svelte/animate';
-  import { DiscordPermission } from '$lib/helpers/discord';
+  import { DiscordPermission } from '#lib/helpers/discord.ts';
   import { dragHandleZone, SHADOW_ITEM_MARKER_PROPERTY_NAME } from 'svelte-dnd-action';
 
-  import Rule from '$lib/components/bouncer/Rule.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import { AnchorRow } from '$lib/components/ui/row';
-  import Alert from '$lib/components/ui/Alert.svelte';
-  import Tip from '$lib/components/ui/Tip.svelte';
-  import LimitPill from '$lib/components/ui/LimitPill.svelte';
-  import Assistant from '$lib/components/permissions/Assistant.svelte';
-  import PermRow from '$lib/components/permissions/PermRow.svelte';
+  import Rule from '#lib/components/bouncer/Rule.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import { AnchorRow } from '#lib/components/ui/row/index.ts';
+  import Alert from '#lib/components/ui/Alert.svelte';
+  import Tip from '#lib/components/ui/Tip.svelte';
+  import LimitPill from '#lib/components/ui/LimitPill.svelte';
+  import Assistant from '#lib/components/permissions/Assistant.svelte';
+  import PermRow from '#lib/components/permissions/PermRow.svelte';
   import { Plus, ScrollText, ChevronRight } from '@lucide/svelte';
 
-  import type { BouncerRuleSchema } from '$lib/validators/bouncer';
+  import type { BouncerRuleSchema } from '#lib/validators/bouncer.ts';
   import type { DndEvent } from 'svelte-dnd-action';
 
   type DndAutomodRule = BouncerRuleSchema & Partial<Record<typeof SHADOW_ITEM_MARKER_PROPERTY_NAME, boolean>>;

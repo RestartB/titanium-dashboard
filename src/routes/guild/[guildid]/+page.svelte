@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { DiscordPermission, hasDiscordPermission } from '$lib/helpers/discord';
+  import { DiscordPermission, hasDiscordPermission } from '#lib/helpers/discord.ts';
 
-  import Alert from '$lib/components/ui/Alert.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
   import {
     Cog,
     Key,

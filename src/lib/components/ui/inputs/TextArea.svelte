@@ -13,7 +13,7 @@
 </script>
 
 <textarea
-  class="flex w-full cursor-text items-center gap-2 min-h-17 rounded-lg {border
+  class="flex min-h-17 w-full cursor-text items-center gap-2 rounded-lg {border
     ? 'border-2 border-zinc-600'
     : ''} bg-zinc-700 p-1 px-2 {className}"
   aria-label={aria}

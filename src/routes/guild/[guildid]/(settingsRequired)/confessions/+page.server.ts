@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import type { ConfessionsConfigSchema } from '$lib/validators';
+import type { ConfessionsConfigSchema } from '#lib/validators/index.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

@@ -1,20 +1,20 @@
 <script lang="ts">
   import { dragHandle } from 'svelte-dnd-action';
 
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
   import TriggerPicker from './TriggerPicker.svelte';
   import TriggerTile from './TriggerTile.svelte';
   import CriterionPicker from './CriterionPicker.svelte';
   import CriterionTile from './CriterionTile.svelte';
-  import ActionPicker from '$lib/components/pickers/ActionPicker.svelte';
-  import ActionTile from '$lib/components/ui/ActionTile.svelte';
+  import ActionPicker from '#lib/components/pickers/ActionPicker.svelte';
+  import ActionTile from '#lib/components/ui/ActionTile.svelte';
 
   import { GripVertical, Trash, Plus } from '@lucide/svelte';
 
-  import type { ServerBranding, ServerInfo } from '$lib/interfaces/serverInfo';
-  import type { BouncerRuleSchema } from '$lib/validators';
+  import type { ServerBranding, ServerInfo } from '#lib/interfaces/serverInfo.ts';
+  import type { BouncerRuleSchema } from '#lib/validators/index.ts';
 
   let {
     serverBranding,

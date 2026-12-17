@@ -1,8 +1,8 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
 
   import Fuse from 'fuse.js';
-  import type { RoleInfo } from '$lib/interfaces/serverInfo';
+  import type { RoleInfo } from '#lib/interfaces/serverInfo.ts';
 
   let {
     roles,

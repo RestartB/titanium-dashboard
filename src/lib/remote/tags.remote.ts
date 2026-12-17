@@ -2,13 +2,13 @@ import { query, form, command, getRequestEvent } from '$app/server';
 import { error, invalid } from '@sveltejs/kit';
 
 import { z } from 'zod';
-import { isGuildId } from '$lib/helpers/path';
-import { newTagSchema, editTagSchema, componentSchema } from '$lib/validators/tags';
-import { remoteCheckToken } from '$lib/server/token';
-import { apiLimit, tagLinkLimit } from '$lib/server/limits';
+import { isGuildId } from '#lib/helpers/path.ts';
+import { newTagSchema, editTagSchema, componentSchema } from '#lib/validators/tags.ts';
+import { remoteCheckToken } from '#lib/server/token.ts';
+import { apiLimit, tagLinkLimit } from '#lib/server/limits.ts';
 
-import { TITANIUM_API_URL } from '$env/static/private';
-import type { TagSessionData, TagsResponse } from '$lib/interfaces/tags';
+import { TITANIUM_API_URL } from '$app/env/private';
+import type { TagSessionData, TagsResponse } from '#lib/interfaces/tags.ts';
 
 async function checkPerms(guildId: string) {
   const event = getRequestEvent();
@@ -71,7 +71,7 @@ async function tagDataReq(data: {
     : `${TITANIUM_API_URL}/guild/${guildId}/tags${tagId ? '/' + tagId : ''}`;
 
   return await fetch(endpoint, {
-    method: method,
+    method,
     headers: {
       'Content-Type': 'application/json',
       'Submit-Key': submitKey || ''

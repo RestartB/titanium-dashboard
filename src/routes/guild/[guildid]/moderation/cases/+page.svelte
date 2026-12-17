@@ -1,11 +1,11 @@
 <script lang="ts">
-  import CaseRow from '$lib/components/cases/CaseRow.svelte';
-  import Pagination from '$lib/components/ui/Pagination.svelte';
-  import Beta from '$lib/components/ui/Beta.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
+  import CaseRow from '#lib/components/cases/CaseRow.svelte';
+  import Pagination from '#lib/components/ui/Pagination.svelte';
+  import Beta from '#lib/components/ui/Beta.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
   import { ChevronLeft } from '@lucide/svelte';
 
-  import type { CasesResponse } from '$lib/interfaces/moderation';
+  import type { CasesResponse } from '#lib/interfaces/moderation.ts';
 
   const { data } = $props();
 

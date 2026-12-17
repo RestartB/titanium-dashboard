@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { checkToken, deleteToken } from '$lib/server/token';
+import { checkToken, deleteToken } from '#lib/server/token.ts';
 
 import type { RequestHandler } from './$types';
 

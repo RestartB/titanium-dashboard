@@ -1,9 +1,9 @@
 <script lang="ts">
-  import ButtonRow from '$lib/components/ui/row/ButtonRow.svelte';
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import ButtonRow from '#lib/components/ui/row/ButtonRow.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
 
   import { Copy, Check, CircleQuestionMark } from '@lucide/svelte';
-  import type { ErrorLog } from '$lib/interfaces/serverInfo';
+  import type { ErrorLog } from '#lib/interfaces/serverInfo.ts';
 
   const { error }: { error: ErrorLog } = $props();
   let overlayOpen = $state(false);

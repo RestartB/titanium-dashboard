@@ -1,12 +1,12 @@
 import { getRequestEvent, query } from '$app/server';
 import { error } from '@sveltejs/kit';
 
-import { remoteCheckToken, deleteToken } from '$lib/server/token';
-import { DiscordPermission, hasAnyDiscordPermission } from '$lib/helpers/discord';
+import { remoteCheckToken, deleteToken } from '#lib/server/token.ts';
+import { DiscordPermission, hasAnyDiscordPermission } from '#lib/helpers/discord.ts';
 
-import { guildsLimit } from '$lib/server/limits';
-import { TITANIUM_API_URL } from '$env/static/private';
-import type { DiscordServerResponse } from '$lib/interfaces/serverInfo';
+import { guildsLimit } from '#lib/server/limits.ts';
+import { TITANIUM_API_URL } from '$app/env/private';
+import type { DiscordServerResponse } from '#lib/interfaces/serverInfo.ts';
 
 export const getUserGuilds = query(async () => {
   const event = getRequestEvent();

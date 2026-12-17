@@ -1,13 +1,13 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
-import { db } from '$lib/server/db';
-import { token } from '$lib/server/db/schema';
+import { db } from '#lib/server/db/index.ts';
+import { token } from '#lib/server/db/schema.ts';
 
 import crypto from 'crypto';
-import { encrypt } from '$lib/server/crypto';
+import { encrypt } from '#lib/server/crypto.ts';
 
-import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, DISCORD_REDIRECT_URI, MODE } from '$env/static/private';
+import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, DISCORD_REDIRECT_URI, MODE } from '$app/env/private';
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
   const body = await request.json();
@@ -85,12 +85,12 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
     createdAt: new Date(),
     tokenExpiresAt: new Date(Date.now() + data.expires_in * 1000),
 
-    discordToken: discordToken,
-    discordTokenIV: discordTokenIV,
-    discordTokenAuthTag: discordTokenAuthTag,
+    discordToken,
+    discordTokenIV,
+    discordTokenAuthTag,
 
     discordExpiresIn: data.expires_in,
-    discordUserId: discordUserId
+    discordUserId
   });
 
   cookies.set('titanium_token', tokenData, {

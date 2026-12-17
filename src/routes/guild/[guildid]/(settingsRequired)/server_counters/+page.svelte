@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { DiscordPermission } from '$lib/helpers/discord';
+  import { DiscordPermission } from '#lib/helpers/discord.ts';
 
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import Channel from '$lib/components/server_counters/Channel.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import LimitPill from '$lib/components/ui/LimitPill.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
-  import Assistant from '$lib/components/permissions/Assistant.svelte';
-  import PermRow from '$lib/components/permissions/PermRow.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import Channel from '#lib/components/server_counters/Channel.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import LimitPill from '#lib/components/ui/LimitPill.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
+  import Assistant from '#lib/components/permissions/Assistant.svelte';
+  import PermRow from '#lib/components/permissions/PermRow.svelte';
   import { Plus } from '@lucide/svelte';
 
-  import type { ServerCounterChannelSchema } from '$lib/validators/serverCounters';
+  import type { ServerCounterChannelSchema } from '#lib/validators/serverCounters.ts';
 
   let { data } = $props();
   let dataState = $state(data);

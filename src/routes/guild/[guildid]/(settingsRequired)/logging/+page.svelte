@@ -1,23 +1,23 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { DiscordPermission } from '$lib/helpers/discord';
+  import { DiscordPermission } from '#lib/helpers/discord.ts';
 
-  import ChannelButton from '$lib/components/ui/discord/ChannelButton.svelte';
-  import Collapsible from '$lib/components/ui/Collapsible.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import ChannelPicker from '$lib/components/pickers/ChannelPicker.svelte';
-  import Assistant from '$lib/components/permissions/Assistant.svelte';
-  import PermRow from '$lib/components/permissions/PermRow.svelte';
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import WordTile from '$lib/components/ui/WordTile.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
+  import ChannelButton from '#lib/components/ui/discord/ChannelButton.svelte';
+  import Collapsible from '#lib/components/ui/Collapsible.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import ChannelPicker from '#lib/components/pickers/ChannelPicker.svelte';
+  import Assistant from '#lib/components/permissions/Assistant.svelte';
+  import PermRow from '#lib/components/permissions/PermRow.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import WordTile from '#lib/components/ui/WordTile.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
   import { ListPlus, ListX, Plus, X } from '@lucide/svelte';
 
-  import type { LoggingEvent } from '$lib/interfaces/logging';
+  import type { LoggingEvent } from '#lib/interfaces/logging.ts';
 
   let { data } = $props();
   let dataState = $state(data);
@@ -182,9 +182,9 @@
 
     <div class="flex flex-wrap gap-2">
       {#if dataState.pageSettings.ignored_creator_role_ids.length < 100}
-        <Button smallPadding={true} onclick={() => (creatorRolesOverlayOpen = true)}
-          ><Plus size={20} /> Add roles...</Button
-        >
+        <Button smallPadding={true} onclick={() => (creatorRolesOverlayOpen = true)}>
+          <Plus size={20} /> Add roles...
+        </Button>
       {/if}
 
       {#each dataState.pageSettings.ignored_creator_role_ids as role (role)}
@@ -264,9 +264,9 @@
 
     <div class="flex flex-wrap gap-2">
       {#if dataState.pageSettings.ignored_target_role_ids.length < 100}
-        <Button smallPadding={true} onclick={() => (targetRolesOverlayOpen = true)}
-          ><Plus size={20} /> Add roles...</Button
-        >
+        <Button smallPadding={true} onclick={() => (targetRolesOverlayOpen = true)}>
+          <Plus size={20} /> Add roles...
+        </Button>
       {/if}
 
       {#each dataState.pageSettings.ignored_target_role_ids as role (role)}

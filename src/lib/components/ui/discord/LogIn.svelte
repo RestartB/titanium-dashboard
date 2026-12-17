@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import discord from '$lib/assets/discord.svg';
+  import discord from '#lib/assets/discord.svg';
   import type { PathnameWithSearchOrHash } from '$app/types';
 
   const { redirect = '', class: className = '' }: { redirect?: string; class?: string } = $props();

@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import type { FireboardConfigSchema } from '$lib/validators/fireboard';
+import type { FireboardConfigSchema } from '#lib/validators/fireboard.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

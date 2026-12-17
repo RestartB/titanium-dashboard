@@ -2,14 +2,14 @@
   import { flip } from 'svelte/animate';
   import { dragHandleZone, SHADOW_ITEM_MARKER_PROPERTY_NAME, type DndEvent } from 'svelte-dnd-action';
 
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
   import PreviewComponent from './PreviewComponent.svelte';
   import { Palette, Plus } from '@lucide/svelte';
 
-  import { createComponent, cv2Metadata } from '$lib/helpers/discord';
-  import type { ViewComponent } from '$lib/interfaces/cv2';
+  import { createComponent, cv2Metadata } from '#lib/helpers/discord.ts';
+  import type { ViewComponent } from '#lib/interfaces/cv2.ts';
 
   let {
     view = $bindable(),
@@ -80,12 +80,12 @@
 {/if}
 
 <div class="flex flex-wrap items-center gap-2">
-  <Button class="border-zinc-600! bg-zinc-800! hover:bg-zinc-600!" onclick={() => (addOverlayOpen = true)}
-    ><Plus /> Add component</Button
-  >
-  <Button class="border-zinc-600! bg-zinc-800! hover:bg-zinc-600!" onclick={() => (overlayOpen = true)}
-    ><Palette /> Customise</Button
-  >
+  <Button class="border-zinc-600! bg-zinc-800! hover:bg-zinc-600!" onclick={() => (addOverlayOpen = true)}>
+    <Plus /> Add component
+  </Button>
+  <Button class="border-zinc-600! bg-zinc-800! hover:bg-zinc-600!" onclick={() => (overlayOpen = true)}>
+    <Palette /> Customise
+  </Button>
 </div>
 
 <section

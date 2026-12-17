@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { createTag, editTag } from '$lib/remote/tags.remote';
+  import { createTag, editTag } from '#lib/remote/tags.remote.ts';
 
-  import GifPicker from '$lib/components/pickers/GifPicker.svelte';
-  import ViewEditor from '$lib/components/cv2/ViewEditor.svelte';
+  import GifPicker from '#lib/components/pickers/GifPicker.svelte';
+  import ViewEditor from '#lib/components/cv2/ViewEditor.svelte';
 
-  import type { ViewComponent } from '$lib/interfaces/cv2';
+  import type { ViewComponent } from '#lib/interfaces/cv2.ts';
 
   const {
     form,

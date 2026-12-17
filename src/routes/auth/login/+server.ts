@@ -1,9 +1,9 @@
 import { redirect } from '@sveltejs/kit';
-import { checkToken } from '$lib/server/token';
+import { checkToken } from '#lib/server/token.ts';
 
 import type { RequestHandler } from './$types';
 
-import { DISCORD_CLIENT_ID, MODE } from '$env/static/private';
+import { DISCORD_CLIENT_ID, MODE } from '$app/env/private';
 
 export const GET: RequestHandler = async (event) => {
   if ((await checkToken(event)).token) {

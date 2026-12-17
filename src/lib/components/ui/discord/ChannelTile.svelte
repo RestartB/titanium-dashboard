@@ -1,6 +1,6 @@
 <script lang="ts">
   import { X } from '@lucide/svelte';
-  import type { CategoryInfo } from '$lib/interfaces/serverInfo';
+  import type { CategoryInfo } from '#lib/interfaces/serverInfo.ts';
   import ChannelContent from './ChannelContent.svelte';
 
   let {

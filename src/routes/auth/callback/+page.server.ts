@@ -1,4 +1,4 @@
-import { checkToken } from '$lib/server/token';
+import { checkToken } from '#lib/server/token.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {

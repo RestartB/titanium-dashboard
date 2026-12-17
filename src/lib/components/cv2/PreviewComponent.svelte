@@ -1,6 +1,6 @@
 <script lang="ts">
   import { dragHandle } from 'svelte-dnd-action';
-  import type { ViewComponent } from '$lib/interfaces/cv2';
+  import type { ViewComponent } from '#lib/interfaces/cv2.ts';
 
   import EditComponent from './EditComponent.svelte';
   import GalleryMedia from './GalleryMedia.svelte';

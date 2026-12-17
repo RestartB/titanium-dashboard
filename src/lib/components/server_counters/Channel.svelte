@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Row from '$lib/components/ui/row/Row.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
   import TypePicker from './TypePicker.svelte';
   import { Trash, Cog } from '@lucide/svelte';
 
-  import { typeDisplayNames } from '$lib/strings/serverCounters';
-  import type { ServerCounterChannelSchema } from '$lib/validators/serverCounters';
+  import { typeDisplayNames } from '#lib/strings/serverCounters.ts';
+  import type { ServerCounterChannelSchema } from '#lib/validators/serverCounters.ts';
 
   let {
     index,

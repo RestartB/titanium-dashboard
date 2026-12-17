@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import Saver from '$lib/components/Saver.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import RoleTile from '$lib/components/ui/discord/RoleTile.svelte';
-  import RolePicker from '$lib/components/pickers/RolePicker.svelte';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import RoleTile from '#lib/components/ui/discord/RoleTile.svelte';
+  import RolePicker from '#lib/components/pickers/RolePicker.svelte';
 
   import { Plus } from '@lucide/svelte';
 

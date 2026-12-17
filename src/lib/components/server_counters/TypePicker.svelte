@@ -1,8 +1,8 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
 
-  import { typeDisplayNames } from '$lib/strings/serverCounters';
-  import type { ServerCounterChannelSchema } from '$lib/validators/serverCounters';
+  import { typeDisplayNames } from '#lib/strings/serverCounters.ts';
+  import type { ServerCounterChannelSchema } from '#lib/validators/serverCounters.ts';
 
   let {
     channel = $bindable(),

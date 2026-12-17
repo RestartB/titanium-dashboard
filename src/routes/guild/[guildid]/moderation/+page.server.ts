@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import type { ModerationConfigSchema } from '$lib/validators/moderation';
+import type { ModerationConfigSchema } from '#lib/validators/moderation.ts';
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
   // Get data

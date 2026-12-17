@@ -1,7 +1,7 @@
 <script lang="ts">
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
   import Fuse from 'fuse.js';
-  import type { TagsId } from '$lib/interfaces/tags';
+  import type { TagsId } from '#lib/interfaces/tags.ts';
 
   let {
     tags,
@@ -47,7 +47,7 @@
 
   <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-2">
     {#if filteredTags.length === 0}
-      <div class="flex flex-col items-center justify-center text-zinc-400 p-4">
+      <div class="flex flex-col items-center justify-center p-4 text-zinc-400">
         <p class="text-lg">No tags found</p>
       </div>
     {:else}

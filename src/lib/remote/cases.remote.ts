@@ -2,11 +2,11 @@ import { form, query, command, getRequestEvent } from '$app/server';
 import { error } from '@sveltejs/kit';
 
 import { z } from 'zod';
-import { isGuildId, isSafePathSegment } from '$lib/helpers/path';
-import { remoteCheckToken } from '$lib/server/token';
-import { commentsLimit, apiLimit } from '$lib/server/limits';
+import { isGuildId, isSafePathSegment } from '#lib/helpers/path.ts';
+import { remoteCheckToken } from '#lib/server/token.ts';
+import { commentsLimit, apiLimit } from '#lib/server/limits.ts';
 
-import { TITANIUM_API_URL } from '$env/static/private';
+import { TITANIUM_API_URL } from '$app/env/private';
 import type { RateLimiter } from 'sveltekit-rate-limiter/server';
 
 async function checkPerms(guildId: string, limit: RateLimiter = apiLimit) {
@@ -28,18 +28,24 @@ async function checkPerms(guildId: string, limit: RateLimiter = apiLimit) {
   return { event, tokenRecord };
 }
 
-export const getComments = query(z.object({ guildId: z.string().refine(isGuildId, 'Invalid Guild ID'), caseId: z.string().refine(isSafePathSegment, 'Invalid case ID') }), async ({ guildId, caseId }) => {
-  await checkPerms(guildId);
-  const request = await fetch(`${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments`);
+export const getComments = query(
+  z.object({
+    guildId: z.string().refine(isGuildId, 'Invalid Guild ID'),
+    caseId: z.string().refine(isSafePathSegment, 'Invalid case ID')
+  }),
+  async ({ guildId, caseId }) => {
+    await checkPerms(guildId);
+    const request = await fetch(`${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments`);
 
-  if (!request.ok) {
-    console.error('Failed to fetch comments:', await request.text());
-    throw error(500, 'Unknown error');
+    if (!request.ok) {
+      console.error('Failed to fetch comments:', await request.text());
+      throw error(500, 'Unknown error');
+    }
+
+    const data = await request.json();
+    return data;
   }
-
-  const data = await request.json();
-  return data;
-});
+);
 
 export const createComment = form(
   z.object({
@@ -54,13 +60,14 @@ export const createComment = form(
   async ({ guildId, caseId, content }) => {
     const { tokenRecord } = await checkPerms(guildId, commentsLimit);
 
-    const postRequest = await fetch(`${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ user: tokenRecord.discordUserId, content: content })
-    });
+    const postRequest = await fetch(
+      `${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user: tokenRecord.discordUserId, content })
+      }
+    );
 
     if (!postRequest.ok) {
       console.error('Failed to create comment', postRequest.status, postRequest.statusText);
@@ -85,13 +92,14 @@ export const editComment = form(
   async ({ guildId, caseId, commentId, content }) => {
     const { tokenRecord } = await checkPerms(guildId, commentsLimit);
 
-    const postRequest = await fetch(`${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments/${commentId}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ user: tokenRecord.discordUserId, content: content })
-    });
+    const postRequest = await fetch(
+      `${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments/${commentId}`,
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user: tokenRecord.discordUserId, content })
+      }
+    );
 
     if (!postRequest.ok) {
       console.error('Failed to update comment', postRequest.status, postRequest.statusText);
@@ -111,13 +119,16 @@ export const deleteComment = command(
   async ({ guildId, caseId, commentId }) => {
     const { tokenRecord } = await checkPerms(guildId);
 
-    const deleteRequest = await fetch(`${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments/${commentId}`, {
-      method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ user: tokenRecord.discordUserId })
-    });
+    const deleteRequest = await fetch(
+      `${TITANIUM_API_URL}/guild/${guildId}/cases/${encodeURIComponent(caseId)}/comments/${commentId}`,
+      {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ user: tokenRecord.discordUserId })
+      }
+    );
 
     if (!deleteRequest.ok) {
       return { success: false };

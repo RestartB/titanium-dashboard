@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import Row from '$lib/components/ui/row/Row.svelte';
-  import logo from '$lib/assets/logo.svg';
+  import Row from '#lib/components/ui/row/Row.svelte';
+  import logo from '#lib/assets/logo.svg';
 
   import { LoaderCircle, X } from '@lucide/svelte';
-  import LogIn from '$lib/components/ui/discord/LogIn.svelte';
+  import LogIn from '#lib/components/ui/discord/LogIn.svelte';
 
   const { data } = $props();
   let failed: string | undefined = $state();

@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { getTags, createTag } from '$lib/remote/tags.remote';
-  import { newTagSchema } from '$lib/validators/tags';
+  import { getTags, createTag } from '#lib/remote/tags.remote.ts';
+  import { newTagSchema } from '#lib/validators/tags.ts';
 
-  import Saver from '$lib/components/Saver.svelte';
-  import Toggle from '$lib/components/ui/inputs/Toggle.svelte';
-  import ToggledContent from '$lib/components/ui/ToggledContent.svelte';
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
-  import Button from '$lib/components/ui/inputs/Button.svelte';
-  import Tag from '$lib/components/tags/Tag.svelte';
-  import TagForm from '$lib/components/tags/TagForm.svelte';
-  import ToggleRow from '$lib/components/ui/row/ToggleRow.svelte';
-  import AnchorRow from '$lib/components/ui/row/AnchorRow.svelte';
-  import Pagination from '$lib/components/ui/Pagination.svelte';
-  import LimitPill from '$lib/components/ui/LimitPill.svelte';
+  import Saver from '#lib/components/Saver.svelte';
+  import Toggle from '#lib/components/ui/inputs/Toggle.svelte';
+  import ToggledContent from '#lib/components/ui/ToggledContent.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import Button from '#lib/components/ui/inputs/Button.svelte';
+  import Tag from '#lib/components/tags/Tag.svelte';
+  import TagForm from '#lib/components/tags/TagForm.svelte';
+  import ToggleRow from '#lib/components/ui/row/ToggleRow.svelte';
+  import AnchorRow from '#lib/components/ui/row/AnchorRow.svelte';
+  import Pagination from '#lib/components/ui/Pagination.svelte';
+  import LimitPill from '#lib/components/ui/LimitPill.svelte';
   import { RefreshCw, Plus, LoaderCircle, X, MessageCircle, ChevronRight } from '@lucide/svelte';
 
   const { data } = $props();

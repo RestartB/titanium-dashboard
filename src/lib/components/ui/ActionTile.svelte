@@ -1,10 +1,10 @@
 <script lang="ts">
-  import ActionPreferences from '$lib/components/ui/ActionPreferences.svelte';
+  import ActionPreferences from '#lib/components/ui/ActionPreferences.svelte';
   import { Cog, X } from '@lucide/svelte';
 
-  import type { AutomodActionSchema } from '$lib/validators/automod';
-  import type { BouncerActionSchema } from '$lib/validators/bouncer';
-  import type { ServerBranding, ServerInfo } from '$lib/interfaces/serverInfo';
+  import type { AutomodActionSchema } from '#lib/validators/automod.ts';
+  import type { BouncerActionSchema } from '#lib/validators/bouncer.ts';
+  import type { ServerBranding, ServerInfo } from '#lib/interfaces/serverInfo.ts';
 
   let {
     action = $bindable(),

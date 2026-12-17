@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { hasDiscordPermission } from '$lib/helpers/discord';
+  import { hasDiscordPermission } from '#lib/helpers/discord.ts';
   import { Check, X } from '@lucide/svelte';
 
   const {

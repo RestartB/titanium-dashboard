@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { localStorageAvailable } from '$lib/helpers/storage';
+  import { localStorageAvailable } from '#lib/helpers/storage.ts';
 
-  import FullscreenOverlay from '$lib/components/ui/FullscreenOverlay.svelte';
+  import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
   import { CircleQuestionMark } from '@lucide/svelte';
 
   const currentId = '2';

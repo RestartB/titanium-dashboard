@@ -1,6 +1,6 @@
 <script lang="ts">
-  import CaseInfo from '$lib/components/cases/CaseInfo.svelte';
-  import Alert from '$lib/components/ui/Alert.svelte';
+  import CaseInfo from '#lib/components/cases/CaseInfo.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
   import { ChevronLeft } from '@lucide/svelte';
 
   const { data } = $props();
