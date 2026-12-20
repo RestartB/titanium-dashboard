@@ -39,7 +39,7 @@
     "prettier-plugin-svelte": "4.2.0",
     "prettier-plugin-tailwindcss": "0.8.1",
     "svelte": "5.61.1",
-    "svelte-check": "4.8.0",
+    "svelte-check": "4.8.1",
     "svelte-dnd-action": "0.9.82",
     "sveltekit-rate-limiter": "0.8.0",
     "tailwindcss": "4.3.5",
