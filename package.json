@@ -21,7 +21,7 @@
     "@eslint/compat": "2.1.1",
     "@eslint/js": "10.0.1",
     "@sveltejs/adapter-node": "6.0.8",
-    "@sveltejs/kit": "3.5.3",
+    "@sveltejs/kit": "3.6.0",
     "@sveltejs/load-config": "0.2.4",
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@tailwindcss/vite": "4.3.5",
