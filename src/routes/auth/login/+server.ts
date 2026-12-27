@@ -1,9 +1,10 @@
 import { redirect } from '@sveltejs/kit';
+import { dev } from '$app/env';
 import { checkToken } from '#lib/server/token.ts';
 
 import type { RequestHandler } from './$types';
 
-import { DISCORD_CLIENT_ID, MODE } from '$app/env/private';
+import { DISCORD_CLIENT_ID } from '$app/env/private';
 
 export const GET: RequestHandler = async (event) => {
   if ((await checkToken(event)).token) {
@@ -18,7 +19,7 @@ export const GET: RequestHandler = async (event) => {
   event.cookies.set('titanium_state', state, {
     path: '/',
     sameSite: 'strict',
-    secure: MODE.toLowerCase() === 'production',
+    secure: !dev,
     maxAge: 600,
     httpOnly: false
   });

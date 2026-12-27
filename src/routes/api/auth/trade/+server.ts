@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { dev } from '$app/env';
 import type { RequestHandler } from './$types';
 
 import { db } from '#lib/server/db/index.ts';
@@ -7,7 +8,7 @@ import { token } from '#lib/server/db/schema.ts';
 import crypto from 'crypto';
 import { encrypt } from '#lib/server/crypto.ts';
 
-import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, DISCORD_REDIRECT_URI, MODE } from '$app/env/private';
+import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, DISCORD_REDIRECT_URI } from '$app/env/private';
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
   const body = await request.json();
@@ -28,7 +29,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 
   // dynamically set redirect url when developing
   let redirectUri = DISCORD_REDIRECT_URI ?? '';
-  if (MODE.toLowerCase() !== 'production') {
+  if (dev) {
     try {
       const reqUrl = new URL(request.url);
       const redirectUrl = new URL(redirectUri);
@@ -95,7 +96,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 
   cookies.set('titanium_token', tokenData, {
     httpOnly: true,
-    secure: MODE.toLowerCase() === 'production',
+    secure: !dev,
     sameSite: 'strict',
     path: '/',
     maxAge: 60 * 60 * 24 * 7
