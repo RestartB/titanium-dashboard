@@ -353,7 +353,8 @@
     </Button>
   </div>
 
-  <Collapsible defaultState={page.url.hash === '#titanium' ? true : false}>
+  {@const jumpToTitanium = page.url.hash === '#titanium' ? true : false}
+  <Collapsible title="Titanium" defaultState={jumpToTitanium} autoScroll={jumpToTitanium}>
     {#snippet topRow()}
       {@render collapsibleTitle('Titanium')}
     {/snippet}
@@ -368,7 +369,7 @@
   <hr class="border-zinc-500 last:hidden" />
 
   {#each categories.filter((category) => category !== 'Titanium') as category (category)}
-    <Collapsible>
+    <Collapsible title={category}>
       {#snippet topRow()}
         {@render collapsibleTitle(category)}
       {/snippet}

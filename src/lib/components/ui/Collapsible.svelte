@@ -10,24 +10,32 @@
     title = '',
     class: className = '',
     topRow = null,
-    defaultState = false
+    defaultState = false,
+    autoScroll = false
   }: {
     children?: Snippet<[]>;
     title?: string;
     class?: string;
     topRow?: Snippet | null;
     defaultState?: boolean;
+    autoScroll?: boolean;
   } = $props();
+
+  let element: HTMLDivElement;
 
   // default open when there's no client side js
   let isOpen = $state(false);
 
   onMount(() => {
     isOpen = defaultState;
+
+    if (autoScroll) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
   });
 </script>
 
-<div class="w-full">
+<div class="w-full" bind:this={element}>
   <button
     class="flex w-full cursor-pointer items-center justify-between gap-2 py-1"
     onclick={() => (isOpen = !isOpen)}

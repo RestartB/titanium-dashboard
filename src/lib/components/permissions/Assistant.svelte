@@ -31,7 +31,7 @@
 {/snippet}
 
 <Row>
-  <Collapsible {topRow} class="space-y-4">
+  <Collapsible {topRow} title="Permission Assistant" class="space-y-4">
     <hr class="text-zinc-600" />
     {@render children?.()}
   </Collapsible>
