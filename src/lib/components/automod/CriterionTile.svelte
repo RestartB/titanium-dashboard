@@ -23,7 +23,7 @@
 {/if}
 
 <div class="flex items-center justify-center gap-2 rounded-lg border-2 border-zinc-600 bg-zinc-700 p-1 px-2 text-base">
-  {#if criterion.type !== 'discord_dice_roll' && criterion.type !== 'malicious_link'}
+  {#if criterion.type !== 'discord_dice_roll' && !criterion.type.endsWith('_link')}
     <button onclick={() => (overlayOpen = true)} aria-label="Open criterion preferences" class="cursor-pointer">
       <Cog size={16} />
     </button>
@@ -34,6 +34,10 @@
   </button>
 
   <p class="capitalize">
-    {criterion.type.replaceAll('_', ' ').replaceAll('words ', 'Words - ').replaceAll('lgbtq', 'Anti-LGBTQ+')}
+    {criterion.type
+      .replaceAll('_', ' ')
+      .replaceAll('nsfw', 'NSFW')
+      .replaceAll('words ', 'Words - ')
+      .replaceAll('lgbtq', 'Anti-LGBTQ+')}
   </p>
 </div>

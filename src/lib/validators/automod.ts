@@ -13,6 +13,7 @@ export const automodCriterionSchema = z
       'words_shock',
       'discord_dice_roll',
       'malicious_link',
+      'nsfw_link',
       'message_spam',
       'word_spam',
       'newline_spam',
