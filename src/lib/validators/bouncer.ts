@@ -1,15 +1,37 @@
 import { z } from 'zod';
 import { validateID } from '#lib/helpers/discord.ts';
 
-export const bouncerCriterionSchema = z.object({
-  type: z.enum(['username', 'tag', 'age', 'avatar', 'verified']),
-  account_age: z.number().int().positive().nullable().optional(),
+export const bouncerCriterionSchema = z
+  .object({
+    type: z.enum([
+      'username',
+      'username_general',
+      'username_lgbtq',
+      'username_racial',
+      'username_religious',
+      'username_sexual',
+      'username_shock',
+      'tag',
+      'age',
+      'avatar',
+      'verified'
+    ]),
 
-  words: z.array(z.string().min(1).max(100)),
-  match_whole_word: z.boolean(),
-  match_all_words: z.boolean(),
-  case_sensitive: z.boolean()
-});
+    account_age: z.number().int().positive().nullable().optional(),
+    threshold: z.number().int().min(1).max(4).nullable().optional(),
+
+    words: z.array(z.string().min(1).max(100)),
+    match_whole_word: z.boolean(),
+    match_all_words: z.boolean(),
+    case_sensitive: z.boolean()
+  })
+  .refine(
+    (data) => !data.type.startsWith('username_') || (data.threshold && data.threshold >= 1 && data.threshold <= 4),
+    {
+      message: 'Severity threshold must be between 1 and 4',
+      path: ['threshold']
+    }
+  );
 
 export type BouncerCriterionSchema = z.infer<typeof bouncerCriterionSchema>;
 

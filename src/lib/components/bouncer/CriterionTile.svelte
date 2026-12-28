@@ -28,9 +28,12 @@
       <Cog size={16} />
     </button>
   {/if}
+
   <button onclick={deleteThis} aria-label="Delete criterion" class="cursor-pointer">
     <X size={16} />
   </button>
 
-  <p class="capitalize">{criterion.type.replaceAll('_', ' ')}</p>
+  <p class="capitalize">
+    {criterion.type.replaceAll('_', ' ').replaceAll('username ', 'Username - ').replaceAll('lgbtq', 'Anti-LGBTQ+')}
+  </p>
 </div>

@@ -1,28 +1,38 @@
 import { z } from 'zod';
 import { validateID } from '#lib/helpers/discord.ts';
 
-export const automodCriterionSchema = z.object({
-  type: z.enum([
-    'word_list',
-    'discord_dice_roll',
-    'malicious_link',
-    'phishing_link',
-    'message_spam',
-    'word_spam',
-    'newline_spam',
-    'link_spam',
-    'attachment_spam',
-    'emoji_spam'
-  ]),
+export const automodCriterionSchema = z
+  .object({
+    type: z.enum([
+      'word_list',
+      'words_general',
+      'words_lgbtq',
+      'words_racial',
+      'words_religious',
+      'words_sexual',
+      'words_shock',
+      'discord_dice_roll',
+      'malicious_link',
+      'message_spam',
+      'word_spam',
+      'newline_spam',
+      'link_spam',
+      'attachment_spam',
+      'emoji_spam'
+    ]),
 
-  threshold: z.number().int().nullable().optional(),
-  duration: z.number().int().nullable().optional(),
+    threshold: z.number().int().nullable().optional(),
+    duration: z.number().int().nullable().optional(),
 
-  words: z.array(z.string().min(1).max(100)),
-  match_whole_word: z.boolean(),
-  match_all_words: z.boolean(),
-  case_sensitive: z.boolean()
-});
+    words: z.array(z.string().min(1).max(100)),
+    match_whole_word: z.boolean(),
+    match_all_words: z.boolean(),
+    case_sensitive: z.boolean()
+  })
+  .refine((data) => !data.type.startsWith('words_') || (data.threshold && data.threshold >= 1 && data.threshold <= 4), {
+    message: 'Severity threshold must be between 1 and 4',
+    path: ['threshold']
+  });
 
 export type AutomodCriterionSchema = z.infer<typeof automodCriterionSchema>;
 

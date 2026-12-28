@@ -1,7 +1,7 @@
 <script lang="ts">
   import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
+  import { Tag, Clock, User, Bot, WholeWord, Pencil } from '@lucide/svelte';
 
-  import { ALargeSmall, Tag, Clock, User, Bot } from '@lucide/svelte';
   import type { Component } from 'svelte';
   import type { BouncerCriterionSchema, BouncerRuleSchema } from '#lib/validators/bouncer.ts';
 
@@ -12,6 +12,7 @@
     return {
       type: type,
       words: [],
+      threshold: 2,
       match_whole_word: true,
       match_all_words: false,
       case_sensitive: false
@@ -26,9 +27,45 @@
   }[] = [
     {
       id: 'username',
-      name: 'Username',
-      desc: "Watch for words in the user's username.",
-      icon: ALargeSmall
+      name: 'Username - Custom',
+      desc: "Watch for custom words and phrases in the user's username.",
+      icon: Pencil
+    },
+    {
+      id: 'username_general',
+      name: 'Username - General Profanity',
+      desc: "Detect general profanity, swearing and vulgar language in the user's username.",
+      icon: WholeWord
+    },
+    {
+      id: 'username_lgbtq',
+      name: 'Username - Anti-LGBTQ+ Language',
+      desc: "Detect potentially derogatory language relating to sexual orientation or gender identity in the user's username.",
+      icon: WholeWord
+    },
+    {
+      id: 'username_racial',
+      name: 'Username - Racially Offensive',
+      desc: "Detect racial slurs and potentially offensive language relating to race or ethnicity in the user's username.",
+      icon: WholeWord
+    },
+    {
+      id: 'username_religious',
+      name: 'Username - Religiously Offensive',
+      desc: "Detect potentially offensive language relating to religion or religious beliefs in the user's username.",
+      icon: WholeWord
+    },
+    {
+      id: 'username_sexual',
+      name: 'Username - Sexually Explicit',
+      desc: "Detect sexually explicit language and terminology in the user's username.",
+      icon: WholeWord
+    },
+    {
+      id: 'username_shock',
+      name: 'Username - Shocking Content',
+      desc: "Detect potentially disturbing, graphic or shocking language in the user's username.",
+      icon: WholeWord
     },
     {
       id: 'tag',

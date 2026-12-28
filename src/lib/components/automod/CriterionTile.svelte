@@ -23,13 +23,17 @@
 {/if}
 
 <div class="flex items-center justify-center gap-2 rounded-lg border-2 border-zinc-600 bg-zinc-700 p-1 px-2 text-base">
-  {#if criterion.type !== 'discord_dice_roll' && criterion.type !== 'malicious_link' && criterion.type !== 'phishing_link'}
+  {#if criterion.type !== 'discord_dice_roll' && criterion.type !== 'malicious_link'}
     <button onclick={() => (overlayOpen = true)} aria-label="Open criterion preferences" class="cursor-pointer">
       <Cog size={16} />
     </button>
   {/if}
+
   <button onclick={deleteThis} aria-label="Delete criterion" class="cursor-pointer">
     <X size={16} />
   </button>
-  <p class="capitalize">{criterion.type.replaceAll('_', ' ')}</p>
+
+  <p class="capitalize">
+    {criterion.type.replaceAll('_', ' ').replaceAll('words ', 'Words - ').replaceAll('lgbtq', 'Anti-LGBTQ+')}
+  </p>
 </div>

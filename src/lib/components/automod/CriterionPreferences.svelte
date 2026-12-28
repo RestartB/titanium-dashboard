@@ -5,6 +5,8 @@
   import Duration from '#lib/components/ui/inputs/Duration.svelte';
   import Number from '#lib/components/ui/inputs/Number.svelte';
   import WordTile from '#lib/components/ui/WordTile.svelte';
+  import Alert from '#lib/components/ui/Alert.svelte';
+  import Tip from '#lib/components/ui/Tip.svelte';
   import { Plus } from '@lucide/svelte';
 
   import type { AutomodCriterionSchema } from '#lib/validators/automod.ts';
@@ -86,6 +88,58 @@
         </div>
       </div>
     </div>
+  {:else if criterion.type.startsWith('words_')}
+    <div class="w-full text-left">
+      <p class="font-medium">Severity Threshold</p>
+      <p class="mb-2 text-sm text-zinc-400">
+        How severe the language needs to be for this to trigger; higher number = more severe.
+      </p>
+
+      <div class="flex items-center justify-center gap-2">
+        <div class="min-w-0 flex-1">
+          <input
+            type="range"
+            min="1"
+            max="4"
+            class="h-3 w-full appearance-none rounded-full border border-zinc-600 bg-zinc-800
+            [&::-moz-range-thumb]:size-5
+            [&::-moz-range-thumb]:cursor-grab
+            [&::-moz-range-thumb]:rounded-full
+            [&::-moz-range-thumb]:border-0
+          [&::-moz-range-thumb]:bg-zinc-400
+
+            [&::-webkit-slider-thumb]:size-5
+            [&::-webkit-slider-thumb]:cursor-grab
+            [&::-webkit-slider-thumb]:appearance-none
+            [&::-webkit-slider-thumb]:rounded-full
+          [&::-webkit-slider-thumb]:bg-zinc-400"
+            bind:value={criterion.threshold}
+          />
+
+          <div class="mx-2.75 mt-2 flex justify-between" aria-hidden="true">
+            <span class="h-2 w-px bg-zinc-500"></span>
+            <span class="h-2 w-px bg-zinc-500"></span>
+            <span class="h-2 w-px bg-zinc-500"></span>
+            <span class="h-2 w-px bg-zinc-500"></span>
+          </div>
+        </div>
+
+        <p class="w-10 text-center font-bold">{criterion.threshold}</p>
+      </div>
+    </div>
+
+    {#if criterion.threshold === 1}
+      <Alert>
+        This will likely identify false positives and may not work as expected. It will identify all levels of severity
+        in Titanium's word list, including very weak language and emoji combos.
+      </Alert>
+    {:else if criterion.threshold === 2}
+      <Tip>Identifies less severe to more severe language, as well as emoji combos. Good sweet spot.</Tip>
+    {:else if criterion.threshold === 3}
+      <Tip>Identifies more severe language. Good for avoiding less severe language that you may not want to catch.</Tip>
+    {:else if criterion.threshold === 4}
+      <Alert>Only identifies the most severe language. May miss some language that you would expect to catch.</Alert>
+    {/if}
   {:else if criterion.type.endsWith('_spam')}
     <div class="w-full text-left">
       <p class="font-medium">Duration</p>

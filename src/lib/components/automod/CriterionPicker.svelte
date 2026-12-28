@@ -1,6 +1,6 @@
 <script lang="ts">
   import FullscreenOverlay from '#lib/components/ui/FullscreenOverlay.svelte';
-  import { Smile, Paperclip, TextAlignStart, WholeWord, MessageCircle, Link, Dice5 } from '@lucide/svelte';
+  import { Smile, Paperclip, TextAlignStart, WholeWord, MessageCircle, Link, Dice5, Pencil } from '@lucide/svelte';
 
   import type { Component } from 'svelte';
   import type { AutomodCriterionSchema, AutomodRuleSchema } from '#lib/validators/automod.ts';
@@ -12,6 +12,7 @@
     return {
       type: type,
       words: [],
+      threshold: 2,
       match_whole_word: true,
       match_all_words: false,
       case_sensitive: false
@@ -26,8 +27,44 @@
   }[] = [
     {
       id: 'word_list',
-      name: 'Word List',
-      desc: 'Watch for words in the message content.',
+      name: 'Words - Custom',
+      desc: 'Detect custom words and phrases in messages.',
+      icon: Pencil
+    },
+    {
+      id: 'words_general',
+      name: 'Words - General Profanity',
+      desc: 'Detect general profanity, swearing and vulgar language.',
+      icon: WholeWord
+    },
+    {
+      id: 'words_lgbtq',
+      name: 'Words - Anti-LGBTQ+ Language',
+      desc: 'Detect potentially derogatory language relating to sexual orientation or gender identity.',
+      icon: WholeWord
+    },
+    {
+      id: 'words_racial',
+      name: 'Words - Racially Offensive',
+      desc: 'Detect racial slurs and potentially offensive language relating to race or ethnicity.',
+      icon: WholeWord
+    },
+    {
+      id: 'words_religious',
+      name: 'Words - Religiously Offensive',
+      desc: 'Detect potentially offensive language relating to religion or religious beliefs.',
+      icon: WholeWord
+    },
+    {
+      id: 'words_sexual',
+      name: 'Words - Sexually Explicit',
+      desc: 'Detect sexually explicit language and terminology.',
+      icon: WholeWord
+    },
+    {
+      id: 'words_shock',
+      name: 'Words - Shocking Content',
+      desc: 'Detect potentially disturbing, graphic or shocking language.',
       icon: WholeWord
     },
     {
@@ -40,12 +77,6 @@
       id: 'malicious_link',
       name: 'Malicious Links',
       desc: 'Watch for malicious links in the message content.',
-      icon: Link
-    },
-    {
-      id: 'phishing_link',
-      name: 'Phishing Links',
-      desc: 'Watch for phishing links in the message content.',
       icon: Link
     },
     {
