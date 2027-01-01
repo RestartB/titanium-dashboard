@@ -228,5 +228,5 @@
     </div>
   </Row>
 
-  <p class="mt-4 font-semibold opacity-50">© 2026, Restart</p>
+  <p class="mt-4 font-semibold opacity-50">© 2027, Restart</p>
 </div>

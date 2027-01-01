@@ -168,7 +168,7 @@
       </div>
     </Row>
 
-    <p class="mt-4 font-semibold opacity-50">© 2026, Restart</p>
+    <p class="mt-4 font-semibold opacity-50">© 2027, Restart</p>
   </div>
 {:else if data.loginRequired}
   <div class="flex h-full flex-col items-center justify-center p-4">
@@ -186,7 +186,7 @@
       </div>
     </Row>
 
-    <p class="mt-4 font-semibold opacity-50">© 2026, Restart</p>
+    <p class="mt-4 font-semibold opacity-50">© 2027, Restart</p>
   </div>
 {:else if data.noAccess}
   <div class="flex h-full flex-col items-center justify-center p-4">
@@ -203,7 +203,7 @@
       </div>
     </Row>
 
-    <p class="mt-4 font-semibold opacity-50">© 2026, Restart</p>
+    <p class="mt-4 font-semibold opacity-50">© 2027, Restart</p>
   </div>
 {:else if data.serverBranding && leaderboardQuery !== null}
   {#if leaderboardError}
